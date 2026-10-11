@@ -2,19 +2,16 @@
 
 import React from "react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
-import { CalendarDays, ArrowUpRight, Clock } from "lucide-react";
+import { ArrowUpRight, Clock } from "lucide-react";
 import { motion } from "motion/react";
 
 type Post = {
   slug: string;
   metadata: {
     title: string;
-    publishedAt: string;
     summary: string;
     image?: string;
     author?: string;
-    tags?: string[];
   };
   wordCount: number;
 };
@@ -23,19 +20,7 @@ function readTime(wordCount: number) {
   return Math.max(1, Math.ceil(wordCount / 200));
 }
 
-function formatDate(dateStr: string) {
-  const date = new Date(dateStr);
-  return date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
 export default function BlogListClient({ posts }: { posts: Post[] }) {
-  const featured = posts[0];
-  const rest = posts.slice(1);
-
   return (
     <div className="min-h-screen font-sans">
       {/* Decorative background */}
@@ -50,7 +35,7 @@ export default function BlogListClient({ posts }: { posts: Post[] }) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-20"
+          className="mb-16"
         >
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px flex-1 max-w-[60px] bg-[hsl(20,100%,70%)]" />
@@ -67,110 +52,30 @@ export default function BlogListClient({ posts }: { posts: Post[] }) {
           </p>
         </motion.div>
 
-        {/* Featured post */}
-        {featured && (
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-16"
-          >
-            <Link href={`/blogs/${featured.slug}`} className="group block">
-              <div className="relative border border-border/50 rounded-2xl p-8 md:p-12 overflow-hidden transition-colors hover:border-[hsl(20,100%,70%)]/30 bg-card/30 backdrop-blur-sm">
-                {/* Corner accent */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-[hsl(20,100%,70%)]/10 to-transparent rounded-bl-full" />
-
-                <div className="relative">
-                  {featured.metadata.image && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={featured.metadata.image}
-                      alt={featured.metadata.title}
-                      className="mb-6 w-full rounded-xl border border-border/50 object-cover"
-                    />
-                  )}
-                  <div className="flex items-center gap-4 mb-6 text-sm text-muted-foreground font-sans">
-                    <span className="text-[hsl(20,100%,70%)] font-medium tracking-[0.15em] uppercase text-xs">
-                      Destacado
-                    </span>
-                    <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
-                    <span className="flex items-center gap-1.5">
-                      <CalendarDays className="w-3.5 h-3.5" />
-                      {formatDate(featured.metadata.publishedAt)}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5" />
-                      {readTime(featured.wordCount)} min de lectura
-                    </span>
-                  </div>
-
-                  <h2 className="font-display text-2xl md:text-3xl leading-[1.15] mb-4 group-hover:text-[hsl(20,100%,70%)] transition-colors duration-300">
-                    {featured.metadata.title}
-                  </h2>
-
-                  <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mb-8 font-sans">
-                    {featured.metadata.summary}
-                  </p>
-
-                  <div className="flex items-center justify-between">
-                    <div className="flex gap-2 flex-wrap">
-                      {featured.metadata.tags?.map((tag) => (
-                        <Badge
-                          key={tag}
-                          variant="outline"
-                          className="border-[hsl(20,100%,70%)]/20 text-[hsl(20,100%,70%)] bg-[hsl(20,100%,70%)]/5 rounded-full px-3"
-                        >
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground group-hover:text-[hsl(20,100%,70%)] transition-colors font-sans">
-                      Leer artículo
-                      <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          </motion.div>
-        )}
-
-        {/* Divider */}
-        {rest.length > 0 && (
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="h-px bg-gradient-to-r from-transparent via-border to-transparent mb-16 origin-left"
-          />
-        )}
-
         {/* Post grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {rest.map((post, index) => (
+          {posts.map((post, index) => (
             <motion.div
               key={post.slug}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: 0.6,
-                delay: 0.35 + index * 0.1,
+                delay: 0.15 + index * 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
+              className="h-full"
             >
               <Link href={`/blogs/${post.slug}`} className="group block h-full">
-                <div className="h-full border border-border/50 rounded-xl p-6 md:p-8 transition-all duration-300 hover:border-[hsl(20,100%,70%)]/30 hover:bg-card/40 bg-card/20 backdrop-blur-sm">
-                  <div className="flex items-center gap-3 mb-4 text-xs text-muted-foreground font-sans">
-                    <span className="flex items-center gap-1.5">
-                      <CalendarDays className="w-3 h-3" />
-                      {formatDate(post.metadata.publishedAt)}
-                    </span>
-                    <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />
-                    <span className="flex items-center gap-1.5">
-                      <Clock className="w-3 h-3" />
-                      {readTime(post.wordCount)} min
-                    </span>
-                  </div>
+                <div className="flex h-full flex-col border border-border/50 rounded-xl p-6 md:p-8 transition-all duration-300 hover:border-[hsl(20,100%,70%)]/30 hover:bg-card/40 bg-card/20 backdrop-blur-sm">
+                  {post.metadata.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={post.metadata.image}
+                      alt={post.metadata.title}
+                      className="mb-6 w-full aspect-[16/9] rounded-lg border border-border/50 object-cover"
+                    />
+                  )}
 
                   <h3 className="font-display text-lg md:text-xl leading-tight mb-3 group-hover:text-[hsl(20,100%,70%)] transition-colors duration-300">
                     {post.metadata.title}
@@ -180,18 +85,11 @@ export default function BlogListClient({ posts }: { posts: Post[] }) {
                     {post.metadata.summary}
                   </p>
 
-                  <div className="flex items-center justify-between mt-auto">
-                    <div className="flex gap-1.5 flex-wrap">
-                      {post.metadata.tags?.slice(0, 2).map((tag) => (
-                        <Badge
-                          key={tag}
-                          variant="outline"
-                          className="border-border/50 text-muted-foreground text-[10px] rounded-full px-2 py-0"
-                        >
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
+                  <div className="mt-auto flex items-center justify-between text-xs text-muted-foreground font-sans">
+                    <span className="flex items-center gap-1.5">
+                      <Clock className="w-3 h-3" />
+                      {readTime(post.wordCount)} min
+                    </span>
                     <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-[hsl(20,100%,70%)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </div>
                 </div>

@@ -4,8 +4,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import ScrollProgress from "@/components/ui/scroll-progress";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, Clock, User } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ArrowLeft, Clock, User } from "lucide-react";
 import RevealAnimation from "@/components/reveal-animations";
 import FigmaEmbed from "@/components/figma-embed";
 
@@ -29,16 +28,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 function estimateReadTime(content: string) {
   const words = content.trim().split(/\s+/).length;
   return Math.max(1, Math.ceil(words / 200));
-}
-
-function formatDate(dateStr: string) {
-  const date = new Date(dateStr);
-  return date.toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
 }
 
 const components = {
@@ -144,19 +133,6 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         {/* Article header */}
         <RevealAnimation delay={0.1}>
           <header className="mb-12">
-            {/* Tags */}
-            <div className="flex gap-2 mb-6 flex-wrap">
-              {post.metadata.tags?.map((tag) => (
-                <Badge
-                  key={tag}
-                  variant="outline"
-                  className="border-[hsl(20,100%,70%)]/20 text-[hsl(20,100%,70%)] bg-[hsl(20,100%,70%)]/5 rounded-full px-3 text-xs"
-                >
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-
             {/* Title */}
             <h1 className="font-display text-2xl md:text-4xl leading-[1.1] tracking-tight mb-8">
               {post.metadata.title}
@@ -172,10 +148,6 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                   {post.metadata.author}
                 </div>
               )}
-              <div className="flex items-center gap-1.5">
-                <CalendarDays className="w-3.5 h-3.5" />
-                {formatDate(post.metadata.publishedAt)}
-              </div>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
                 {readTime} min de lectura

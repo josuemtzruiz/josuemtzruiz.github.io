@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
 import { Button } from "../ui/button";
-import { File, Github, Linkedin } from "lucide-react";
+import { BookOpen, File, Github, Linkedin } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -108,6 +108,12 @@ const HeroSection = () => {
                       <p>porfa 🥹 🙏</p>
                     </TooltipContent>
                   </Tooltip>
+                  <Link href="/blogs">
+                    <Button variant={"outline"} className="flex items-center gap-2">
+                      <BookOpen size={18} />
+                      Blog
+                    </Button>
+                  </Link>
                   <div className="flex items-center h-full gap-2">
                     <Link
                       href={config.social.twitter}
