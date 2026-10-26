@@ -82,7 +82,9 @@ const HeroSection = () => {
               </div>
               <div className="mt-8 flex flex-col gap-3 w-fit">
                 <Link
-                  href="/resume"
+                  href="/assets/cv/Josue-Martinez-CV.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex-1"
                 >
                   <BoxReveal delay={2} width="100%" >

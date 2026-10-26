@@ -5,7 +5,7 @@ const footer: { title: string; href: string }[] = [
   },
   {
     title: "Currículum",
-    href: "/resume",
+    href: "/assets/cv/Josue-Martinez-CV.pdf",
   },
   {
     title: "GitHub",
