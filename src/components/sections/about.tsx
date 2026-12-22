@@ -16,11 +16,11 @@ const FOCUS = [
   },
   {
     title: "Desarrollo web",
-    desc: "React, Next.js y C# para aplicaciones completas.",
+    desc: "Next.js, React, C# y .NET para aplicaciones completas.",
   },
   {
-    title: "Escritorio",
-    desc: "Java y Python, con algo de VB.NET.",
+    title: "IA y hardware",
+    desc: "IA aplicada al diseño de PCBs y sensores con VSense.",
   },
 ];
 
@@ -37,7 +37,7 @@ const AboutSection = () => {
         <CardHeader>
           <CardTitle className="text-2xl">Desarrollador Full Stack</CardTitle>
           <CardDescription>
-            Especial interés en bases de datos
+            Bases de datos, desarrollo web e IA aplicada
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -55,13 +55,27 @@ const AboutSection = () => {
             , un sistema de control escolar, donde abarco desde el código y el
             modelado de datos hasta el despliegue y las pruebas. Actualmente
             estudio Ingeniería en Sistemas de Información en la Universidad de
-            Sonora y también realizo trabajo freelance, como la plataforma de
-            reservas La Sirena.
+            Sonora.
           </p>
           <p className="text-muted-foreground leading-relaxed">
-            Trabajo con C#, VB.NET, SQL, MySQL, PostgreSQL, Java y Python, y sigo
-            aprendiendo React. Disfruto resolver problemas de datos y construir
-            software completo, del frontend a la base de datos.
+            Soy cofundador de{" "}
+            <a
+              href="https://vsense.site/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground underline underline-offset-2"
+            >
+              VSense
+            </a>
+            , donde creamos Zahorí, un detector de fugas de agua que ganó el
+            2.º lugar en AI-SED 2026. En 2026 también quedé en el Top 100 del
+            Hackatón México con OwlParking y participé en NASA Space Apps
+            Challenge en Phoenix con Signal Lost.
+          </p>
+          <p className="text-muted-foreground leading-relaxed">
+            Trabajo con C#, .NET, SQL, PostgreSQL, Next.js, React, Java, Python
+            y Unity. Disfruto resolver problemas de datos y construir software
+            completo, del frontend a la base de datos.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {FOCUS.map((f) => (

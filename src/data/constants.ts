@@ -206,6 +206,20 @@ export type Experience = {
 
 export const EXPERIENCE: Experience[] = [
   {
+    id: 4,
+    startDate: "2026",
+    endDate: "Actual",
+    title: "Cofundador",
+    company: "VSense",
+    url: "https://vsense.site/",
+    description: [
+      "Startup de Hermosillo que resuelve problemas reales con inteligencia artificial, fundada con cuatro compañeros de Ingeniería en Sistemas de Información.",
+      "Desarrollamos Zahorí, un detector de fugas de agua (2.º lugar en AI-SED 2026), y lo presentamos a la Agencia Municipal de Desarrollo Económico de Hermosillo.",
+      "Construimos un puente MCP para que la IA haga el layout de PCBs en Proteus, con verificación DRC y exportación a Gerber.",
+    ],
+    skills: [SkillNames.GIT, SkillNames.GITHUB],
+  },
+  {
     id: 3,
     startDate: "2022",
     endDate: "Actual",
@@ -225,25 +239,6 @@ export const EXPERIENCE: Experience[] = [
     ],
   },
   {
-    id: 1,
-    startDate: "2025",
-    endDate: "Actual",
-    title: "Desarrollador Freelance",
-    company: "La Sirena — Beauty Studio",
-    description: [
-      "Desarrollé la plataforma de reservas y gestión (lasirenahmo.com) con Next.js, Supabase y PostgreSQL.",
-      "Modelé la base de datos y configuré la seguridad (RLS) para clientas y administración.",
-      "Integré autenticación (correo y Google OAuth) y recordatorios por WhatsApp.",
-    ],
-    skills: [
-      SkillNames.REACT,
-      SkillNames.SUPABASE,
-      SkillNames.POSTGRES,
-      SkillNames.TAILWIND,
-      SkillNames.GIT,
-    ],
-  },
-  {
     id: 2,
     startDate: "2024",
     endDate: "Actual",
@@ -252,6 +247,7 @@ export const EXPERIENCE: Experience[] = [
     description: [
       "Estudiante de Ingeniería en Sistemas de Información en la Universidad de Sonora (UNISON).",
       "Proyectos académicos de desarrollo de software, bases de datos y estructuras de datos.",
+      "Competencias en 2026: 2.º lugar en AI-SED, Top 100 del Hackatón México y NASA Space Apps Challenge en Phoenix.",
       "Tecnologías: Java, Python, C#, VB, SQL y PostgreSQL.",
     ],
     skills: [
@@ -259,6 +255,100 @@ export const EXPERIENCE: Experience[] = [
       SkillNames.GIT,
       SkillNames.GITHUB,
       SkillNames.REACT,
+    ],
+  },
+];
+
+export type AchievementLink = {
+  label: string;
+  href: string;
+  kind: "certificate" | "live" | "code" | "post";
+};
+
+export type Achievement = {
+  id: string;
+  result: string;
+  highlight?: string;
+  medal: "silver" | "top" | "participation";
+  event: string;
+  eventUrl?: string;
+  date: string;
+  place: string;
+  project: string;
+  image: string;
+  imageAlt: string;
+  description: string[];
+  links: AchievementLink[];
+};
+
+const CERT = "/assets/certificados";
+
+export const ACHIEVEMENTS: Achievement[] = [
+  {
+    id: "ai-sed-2026",
+    result: "2.º lugar",
+    highlight: "$15,000 MXN",
+    medal: "silver",
+    event: "AI-SED 2026 · AI Smart Electronic Design",
+    eventUrl: "https://www.sapiex.com.mx/es/challenges/ai-sed/2026/",
+    date: "Nov 2026",
+    place: "Hermosillo, Sonora",
+    project: "Zahorí",
+    image: "/assets/logros/aised-2026-grupal-chancitos.webp",
+    imageAlt: "Equipo Chancitos en la premiación de AI-SED 2026",
+    description: [
+      "Reto de diseño y optimización de PCBs con inteligencia artificial de la Universidad de Sonora: 119 equipos y 458 estudiantes de 33 instituciones.",
+      "1.º de 31 equipos en la evaluación de los jueces (503.25 de 595 puntos) y 2.º lugar en la final.",
+      "Con el equipo Chancitos (hoy VSense) diseñamos Zahorí, un nodo LoRaWAN que detecta fugas de agua en Hermosillo.",
+      "Capacitación de 50 horas en diseño de PCB, IA y visión de la industria (EDASIM).",
+    ],
+    links: [
+      { label: "Reconocimiento", href: `${CERT}/ai-sed-2026-segundo-lugar.pdf`, kind: "certificate" },
+      { label: "Capacitación", href: `${CERT}/ai-sed-2026-capacitacion.pdf`, kind: "certificate" },
+      { label: "Zahorí", href: "https://vsense.site/zahori.html", kind: "live" },
+    ],
+  },
+  {
+    id: "hackaton-mexico-2026",
+    result: "Top 100",
+    highlight: "de 633 equipos",
+    medal: "top",
+    event: "Hackatón México 2026",
+    eventUrl: "https://hackatonmexico.com/",
+    date: "Nov – Dic 2026",
+    place: "Ciudad de México (en línea)",
+    project: "OwlParking",
+    image: "/assets/projects-screenshots/owlparking/mockup.png",
+    imageAlt: "Pantalla principal de OwlParking",
+    description: [
+      "Hackatón nacional de un mes para crear experiencias de pago digital con CoDi y la API de pey.",
+      "OwlParking: pagar el parquímetro con CoDi, sin monedas, sin app y sin registro, con vistas para conductor, inspector y organismo.",
+      "Cobros reales en producción con webhooks firmados y actualización en vivo con SignalR.",
+    ],
+    links: [
+      { label: "Reconocimiento", href: `${CERT}/hackaton-mexico-2026-top100.pdf`, kind: "certificate" },
+      { label: "Demo", href: "https://owl-parking-production.up.railway.app/", kind: "live" },
+    ],
+  },
+  {
+    id: "nasa-space-apps-2026",
+    result: "Galactic Problem Solver",
+    medal: "participation",
+    event: "NASA Space Apps Challenge 2026",
+    eventUrl: "https://www.spaceappschallenge.org/2026/find-a-team/2isi/",
+    date: "Nov 2026",
+    place: "Phoenix, Arizona",
+    project: "Signal Lost",
+    image: "/assets/projects-screenshots/signal-lost/asc-final-demo.jpg",
+    imageAlt: "Equipo 2ISI con Signal Lost en el Arizona Science Center",
+    description: [
+      "Reto Junior Astronaut Mission Trainer, desarrollado en el Arizona Science Center con el equipo 2ISI.",
+      "Signal Lost: juego educativo en Unity donde niños reparan robots en la Luna y Marte usando datos reales de la NASA.",
+      "Me encargué de los sistemas centrales, la Misión A, el build WebGL, los diálogos y el control de versiones.",
+    ],
+    links: [
+      { label: "Certificado", href: `${CERT}/nasa-space-apps-2026.pdf`, kind: "certificate" },
+      { label: "Jugar", href: "https://lalocarrito.github.io/signal-lost/", kind: "live" },
     ],
   },
 ];

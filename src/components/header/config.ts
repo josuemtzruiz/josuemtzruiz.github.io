@@ -17,6 +17,11 @@ const links: Link[] = [
     thumbnail: '/assets/nav-link-previews/skills.png'
   },
   {
+    title: 'Logros',
+    href: '/#achievements',
+    thumbnail: '/assets/nav-link-previews/projects.png'
+  },
+  {
     title: 'Proyectos',
     href: '/#projects',
     thumbnail: '/assets/nav-link-previews/projects.png'

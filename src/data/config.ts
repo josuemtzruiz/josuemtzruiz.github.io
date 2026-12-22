@@ -1,12 +1,25 @@
 const config = {
-  title: "Josué Martínez | Desarrollador",
+  title: "Josué Martínez Ruiz | Desarrollador Full Stack",
   description: {
-    long: "Portafolio de Josué Martínez, desarrollador de software. Explora mis proyectos: aplicaciones web, sistemas de punto de venta, herramientas de escritorio y más. Conoce mi trabajo y contáctame para colaborar.",
+    long: "Portafolio de Josué Martínez Ruiz, desarrollador full stack y cofundador de VSense en Hermosillo, Sonora. 2.º lugar en AI-SED 2026, Top 100 del Hackatón México 2026 y participante de NASA Space Apps 2026. Proyectos web, hardware con IA, videojuegos y más.",
     short:
-      "Portafolio de Josué Martínez, desarrollador de software. Descubre mis proyectos y contáctame.",
+      "Josué Martínez Ruiz, desarrollador full stack y cofundador de VSense. Proyectos, logros y contacto.",
   },
   keywords: [
     "Josué Martínez",
+    "Josué Martínez Ruiz",
+    "Josué Ignacio Martínez Ruiz",
+    "VSense",
+    "Zahorí",
+    "AI-SED 2026",
+    "NASA Space Apps Challenge",
+    "Hackatón México",
+    "Universidad de Sonora",
+    "UNISON",
+    "Hermosillo",
+    "C#",
+    ".NET",
+    "Unity",
     "portfolio",
     "developer",
     "desarrollador",
@@ -32,11 +45,7 @@ const config = {
     return this.site + "/assets/seo/og-image.png";
   },
   social: {
-    twitter: "https://x.com/rracolal",
-    linkedin:
-      "https://www.linkedin.com/in/josu%C3%A9-mart%C3%ADnez-b37128380/",
-    instagram: "https://github.com/Lalocarrito",
-    facebook: "https://github.com/Lalocarrito",
+    linkedin: "https://www.linkedin.com/in/josuemtzruiz/",
     github: "https://github.com/Lalocarrito",
   },
 };

@@ -11,6 +11,7 @@ import ContactSection from "@/components/sections/contact";
 import HeroSection from "@/components/sections/hero";
 import AboutSection from "@/components/sections/about";
 import SoftSkillsSection from "@/components/sections/soft-skills";
+import AchievementsSection from "@/components/sections/achievements";
 
 function MainPage() {
   return (
@@ -22,6 +23,7 @@ function MainPage() {
         <SoftSkillsSection />
         <SkillsSection />
         <ExperienceSection />
+        <AchievementsSection />
         <ProjectsSection />
         <ContactSection />
       </main>
