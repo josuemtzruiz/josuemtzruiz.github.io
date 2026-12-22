@@ -4,15 +4,12 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import ScrollProgress from "@/components/ui/scroll-progress";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, User } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import RevealAnimation from "@/components/reveal-animations";
 import FigmaEmbed from "@/components/figma-embed";
 
 export async function generateStaticParams() {
-  const posts = getBlogPosts();
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+  return getBlogPosts().map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -20,8 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getBlogPost(slug);
   if (!post) notFound();
   return {
-    title: `${post.metadata.title} | Portfolio`,
+    title: `${post.metadata.title} | Josué Martínez Ruiz`,
     description: post.metadata.summary,
+    openGraph: post.metadata.image ? { images: [post.metadata.image] } : undefined,
   };
 }
 
@@ -30,78 +28,65 @@ function estimateReadTime(content: string) {
   return Math.max(1, Math.ceil(words / 200));
 }
 
+/* eslint-disable @typescript-eslint/no-explicit-any */
 const components = {
   h1: (props: any) => (
-    <h1
-      className="font-display text-2xl md:text-3xl leading-[1.15] mt-14 mb-6 text-foreground"
-      {...props}
-    />
+    <h2 className="font-display text-2xl md:text-3xl leading-tight tracking-tight mt-14 mb-5 text-foreground" {...props} />
   ),
   h2: (props: any) => (
-    <h2
-      className="font-display text-xl md:text-2xl leading-[1.2] mt-12 mb-4 text-foreground relative"
-      {...props}
-    />
+    <h2 className="font-display text-xl md:text-2xl leading-tight tracking-tight mt-14 mb-4 text-foreground" {...props} />
   ),
   h3: (props: any) => (
-    <h3
-      className="font-display text-lg md:text-xl leading-[1.25] mt-8 mb-3 text-foreground"
-      {...props}
-    />
+    <h3 className="font-display text-lg md:text-xl leading-snug mt-10 mb-3 text-foreground" {...props} />
   ),
   p: (props: any) => (
-    <p
-      className="text-muted-foreground leading-[1.8] mb-7 text-[17px] font-sans"
-      {...props}
-    />
+    <p className="text-foreground/75 leading-[1.8] mb-6 text-[17px]" {...props} />
   ),
   ul: (props: any) => (
-    <ul
-      className="mb-7 text-muted-foreground space-y-3 text-[17px] leading-[1.8] font-sans"
-      {...props}
-    />
+    <ul className="mb-7 space-y-2.5 text-[17px] leading-[1.75] text-foreground/75 pl-5" {...props} />
   ),
   ol: (props: any) => (
-    <ol
-      className="list-decimal mb-7 text-muted-foreground space-y-3 text-[17px] leading-[1.8] font-sans pl-5"
-      {...props}
-    />
+    <ol className="mb-7 list-decimal space-y-2.5 text-[17px] leading-[1.75] text-foreground/75 pl-6 marker:text-muted-foreground" {...props} />
   ),
   li: (props: any) => (
-    <li className="pl-2 relative before:content-['–'] before:absolute before:-left-5 before:text-[hsl(20,100%,70%)] before:font-medium" {...props} />
+    <li
+      className="relative pl-1 [ul>&]:before:absolute [ul>&]:before:-left-4 [ul>&]:before:top-[0.75em] [ul>&]:before:h-1.5 [ul>&]:before:w-1.5 [ul>&]:before:rounded-full [ul>&]:before:bg-foreground/40 [ul>&]:before:content-['']"
+      {...props}
+    />
   ),
   blockquote: (props: any) => (
     <blockquote
-      className="border-l-2 border-[hsl(20,100%,70%)] pl-6 my-8 text-foreground/80 italic text-lg leading-relaxed font-sans"
+      className="my-10 border-l-2 border-foreground pl-6 font-display text-xl leading-snug text-foreground [&>p]:mb-0 [&>p]:text-foreground [&>p]:text-xl"
       {...props}
     />
   ),
   code: (props: any) => (
-    <code
-      className="bg-muted/50 text-[hsl(20,100%,65%)] px-1.5 py-0.5 rounded text-[15px] font-mono"
-      {...props}
-    />
+    <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[15px] text-foreground" {...props} />
   ),
   pre: (props: any) => (
-    <pre
-      className="bg-[hsl(222,84%,3%)] p-5 rounded-xl overflow-x-auto mb-8 border border-border/50 text-sm leading-relaxed"
-      {...props}
-    />
+    <pre className="mb-8 overflow-x-auto rounded-xl border border-border bg-muted/40 p-5 text-sm leading-relaxed" {...props} />
   ),
   a: (props: any) => (
     <a
-      className="text-[hsl(20,100%,70%)] hover:text-[hsl(20,100%,80%)] underline decoration-[hsl(20,100%,70%)]/30 underline-offset-4 hover:decoration-[hsl(20,100%,70%)] transition-colors"
+      className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+      target={props.href?.startsWith("http") ? "_blank" : undefined}
+      rel={props.href?.startsWith("http") ? "noopener noreferrer" : undefined}
       {...props}
     />
   ),
-  hr: () => (
-    <hr className="my-12 border-none h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+  // MDX wraps images in <p>, so use spans (valid inside <p>) instead of figure.
+  img: ({ alt, src }: any) => (
+    <span className="my-10 block">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt ?? ""} loading="lazy" className="block w-full rounded-xl border border-border" />
+      {alt && <span className="mt-3 block text-center text-sm text-muted-foreground">{alt}</span>}
+    </span>
   ),
-  strong: (props: any) => (
-    <strong className="text-foreground font-semibold" {...props} />
-  ),
+  hr: () => <hr className="my-12 border-border" />,
+  strong: (props: any) => <strong className="font-semibold text-foreground" {...props} />,
   FigmaEmbed,
 };
+/* eslint-enable @typescript-eslint/no-explicit-any */
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -109,81 +94,88 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   if (!post) notFound();
   const readTime = estimateReadTime(post.content);
 
+  const others = getBlogPosts().filter((p) => p.slug !== slug);
+  const related = [
+    ...others.filter((p) => p.metadata.category === post.metadata.category),
+    ...others.filter((p) => p.metadata.category !== post.metadata.category),
+  ].slice(0, 2);
+
   return (
-    <div className="min-h-screen relative font-sans">
-      <ScrollProgress className="bg-gradient-to-r from-[hsl(20,100%,70%)] to-[hsl(30,100%,65%)]" />
+    <div className="relative min-h-screen font-sans">
+      <ScrollProgress className="bg-foreground" />
 
-      {/* Decorative background */}
-      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-[hsl(20,100%,70%)]/[0.03] blur-[100px]" />
-      </div>
-
-      <div className="container mx-auto px-4 pt-32 pb-24 max-w-[720px]">
-        {/* Back link */}
+      <div className="container mx-auto max-w-[760px] px-4 pt-32 pb-24">
         <RevealAnimation>
           <Link
             href="/blogs"
-            className="inline-flex items-center text-muted-foreground hover:text-[hsl(20,100%,70%)] transition-colors mb-12 group text-sm"
+            className="group mb-12 inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-            Todas las publicaciones
+            <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
+            Blog
           </Link>
         </RevealAnimation>
 
-        {/* Article header */}
         <RevealAnimation delay={0.1}>
           <header className="mb-12">
-            {/* Title */}
-            <h1 className="font-display text-2xl md:text-4xl leading-[1.1] tracking-tight mb-8">
+            <div className="mb-5 flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
+              <span className="text-foreground/80">{post.metadata.category}</span>
+              <span aria-hidden>·</span>
+              <span>{readTime} min de lectura</span>
+            </div>
+            <h1 className="font-display text-3xl leading-[1.1] tracking-tight md:text-5xl">
               {post.metadata.title}
             </h1>
-
-            {/* Meta row */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground pb-8 border-b border-border/50">
-              {post.metadata.author && (
-                <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-full bg-[hsl(20,100%,70%)]/10 flex items-center justify-center">
-                    <User className="w-3 h-3 text-[hsl(20,100%,70%)]" />
-                  </div>
-                  {post.metadata.author}
-                </div>
-              )}
-              <div className="flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5" />
-                {readTime} min de lectura
-              </div>
-            </div>
-
-            {post.metadata.image && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={post.metadata.image}
-                alt={post.metadata.title}
-                className="mt-8 w-full rounded-2xl border border-border/50 object-cover"
-              />
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
+              {post.metadata.summary}
+            </p>
+            {post.metadata.author && (
+              <p className="mt-6 text-sm text-muted-foreground">
+                Por <span className="text-foreground">{post.metadata.author}</span>
+              </p>
             )}
           </header>
         </RevealAnimation>
 
-        {/* Article body */}
+        {post.metadata.image && (
+          <RevealAnimation delay={0.15}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.metadata.image}
+              alt=""
+              className="mb-14 aspect-video w-full rounded-2xl border border-border object-cover object-center"
+            />
+          </RevealAnimation>
+        )}
+
         <RevealAnimation delay={0.2}>
-          <article className="prose prose-invert max-w-none">
+          <article>
             <MDXRemote source={post.content} components={components} />
           </article>
         </RevealAnimation>
 
-        {/* Footer divider */}
-        <RevealAnimation delay={0.1}>
-          <div className="mt-20 pt-8 border-t border-border/50">
-            <Link
-              href="/blogs"
-              className="inline-flex items-center text-muted-foreground hover:text-[hsl(20,100%,70%)] transition-colors group text-sm"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-              Volver a las publicaciones
-            </Link>
-          </div>
-        </RevealAnimation>
+        {related.length > 0 && (
+          <section className="mt-20 border-t border-border pt-10">
+            <h2 className="mb-6 text-sm uppercase tracking-[0.2em] text-muted-foreground">Sigue leyendo</h2>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {related.map((p) => (
+                <Link
+                  key={p.slug}
+                  href={`/blogs/${p.slug}`}
+                  className="group rounded-xl border border-border p-5 transition-colors hover:border-foreground/40"
+                >
+                  <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground">{p.metadata.category}</p>
+                  <h3 className="mt-2 font-display leading-snug group-hover:underline underline-offset-4 decoration-1">
+                    {p.metadata.title}
+                  </h3>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground group-hover:text-foreground">
+                    Leer
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

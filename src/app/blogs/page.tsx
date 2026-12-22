@@ -3,8 +3,8 @@ import { getBlogPosts } from "@/lib/mdx";
 import BlogListClient from "./blog-list-client";
 
 export const metadata = {
-  title: "Blog | Portafolio",
-  description: "Ideas, tutoriales y novedades.",
+  title: "Blog | Josué Martínez Ruiz",
+  description: "Cómo hice mis proyectos, qué pasó en cada competencia y lo que aprendí.",
 };
 
 export default function BlogPage() {

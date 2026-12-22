@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Clock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
+import { cn } from "@/lib/utils";
 
 type Post = {
   slug: string;
@@ -11,103 +12,138 @@ type Post = {
     title: string;
     summary: string;
     image?: string;
-    author?: string;
+    category: string;
   };
   wordCount: number;
 };
+
+const CATEGORY_ORDER = ["Competencias", "Proyectos", "Escuela"];
 
 function readTime(wordCount: number) {
   return Math.max(1, Math.ceil(wordCount / 200));
 }
 
+const Meta = ({ post }: { post: Post }) => (
+  <div className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-muted-foreground">
+    <span className="text-foreground/80">{post.metadata.category}</span>
+    <span aria-hidden>·</span>
+    <span>{readTime(post.wordCount)} min</span>
+  </div>
+);
+
+const Cover = ({ post, className }: { post: Post; className?: string }) =>
+  post.metadata.image ? (
+    <div className={cn("overflow-hidden rounded-xl border border-border bg-muted", className)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={post.metadata.image}
+        alt=""
+        loading="lazy"
+        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+    </div>
+  ) : null;
+
 export default function BlogListClient({ posts }: { posts: Post[] }) {
+  const categories = useMemo(
+    () => CATEGORY_ORDER.filter((c) => posts.some((p) => p.metadata.category === c)),
+    [posts]
+  );
+  const [active, setActive] = useState<string>("Todas");
+  const filtered = active === "Todas" ? posts : posts.filter((p) => p.metadata.category === active);
+  const [featured, ...rest] = filtered;
+
   return (
     <div className="min-h-screen font-sans">
-      {/* Decorative background */}
-      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[hsl(20,100%,70%)]/5 blur-[120px]" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[hsl(20,100%,70%)]/3 blur-[100px]" />
-      </div>
-
-      <div className="container mx-auto px-4 pt-32 pb-24 max-w-6xl">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
+      <div className="container mx-auto max-w-6xl px-4 pt-32 pb-24">
+        <motion.header
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-16"
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="mb-12 border-b border-border pb-10"
         >
-          <div className="flex items-center gap-3 mb-6">
-            <div className="h-px flex-1 max-w-[60px] bg-[hsl(20,100%,70%)]" />
-            <span className="text-[hsl(20,100%,70%)] text-sm font-medium tracking-[0.2em] uppercase font-sans">
-              Blog
-            </span>
-          </div>
-          <h1 className="font-display text-3xl md:text-5xl leading-[0.95] tracking-tight">
-            Ideas &<br />
-            <span className="text-[hsl(20,100%,70%)]">Apuntes</span>
+          <p className="mb-4 text-sm uppercase tracking-[0.2em] text-muted-foreground">Blog</p>
+          <h1 className="font-display text-4xl leading-[1.05] tracking-tight md:text-6xl">
+            Lo que construyo
+            <br />y lo que aprendo
           </h1>
-          <p className="mt-6 text-muted-foreground text-lg max-w-lg leading-relaxed font-sans">
-            Notas sobre construir cosas, romper cosas y, de vez en cuando, escribir al respecto.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            Cómo hice mis proyectos, qué pasó en cada competencia y lo que me llevé de cada una.
           </p>
-        </motion.div>
 
-        {/* Post grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {posts.map((post, index) => (
+          <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Filtrar por categoría">
+            {["Todas", ...categories].map((c) => (
+              <button
+                key={c}
+                role="tab"
+                aria-selected={active === c}
+                onClick={() => setActive(c)}
+                className={cn(
+                  "rounded-full border px-4 py-1.5 text-sm transition-colors",
+                  active === c
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                )}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        </motion.header>
+
+        {featured && (
+          <motion.div
+            key={`featured-${featured.slug}`}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+          >
+            <Link
+              href={`/blogs/${featured.slug}`}
+              className="group mb-14 grid items-center gap-6 md:grid-cols-12 md:gap-10"
+            >
+              <Cover post={featured} className="aspect-[16/10] md:col-span-7" />
+              <div className="md:col-span-5">
+                <Meta post={featured} />
+                <h2 className="mt-3 font-display text-2xl leading-tight tracking-tight md:text-3xl group-hover:underline underline-offset-4 decoration-1">
+                  {featured.metadata.title}
+                </h2>
+                <p className="mt-4 leading-relaxed text-muted-foreground">{featured.metadata.summary}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium">
+                  Leer publicación
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          </motion.div>
+        )}
+
+        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {rest.map((post, index) => (
             <motion.div
               key={post.slug}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: 0.15 + index * 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="h-full"
+              transition={{ duration: 0.4, delay: 0.15 + index * 0.05, ease: "easeOut" }}
             >
-              <Link href={`/blogs/${post.slug}`} className="group block h-full">
-                <div className="flex h-full flex-col border border-border/50 rounded-xl p-6 md:p-8 transition-all duration-300 hover:border-[hsl(20,100%,70%)]/30 hover:bg-card/40 bg-card/20 backdrop-blur-sm">
-                  {post.metadata.image && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={post.metadata.image}
-                      alt={post.metadata.title}
-                      className="mb-6 w-full aspect-[16/9] rounded-lg border border-border/50 object-cover"
-                    />
-                  )}
-
-                  <h3 className="font-display text-lg md:text-xl leading-tight mb-3 group-hover:text-[hsl(20,100%,70%)] transition-colors duration-300">
-                    {post.metadata.title}
-                  </h3>
-
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-6 line-clamp-2 font-sans">
-                    {post.metadata.summary}
-                  </p>
-
-                  <div className="mt-auto flex items-center justify-between text-xs text-muted-foreground font-sans">
-                    <span className="flex items-center gap-1.5">
-                      <Clock className="w-3 h-3" />
-                      {readTime(post.wordCount)} min
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-[hsl(20,100%,70%)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                  </div>
-                </div>
+              <Link href={`/blogs/${post.slug}`} className="group flex h-full flex-col">
+                <Cover post={post} className="mb-5 aspect-[16/10]" />
+                <Meta post={post} />
+                <h3 className="mt-2 font-display text-lg leading-snug tracking-tight group-hover:underline underline-offset-4 decoration-1">
+                  {post.metadata.title}
+                </h3>
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                  {post.metadata.summary}
+                </p>
               </Link>
             </motion.div>
           ))}
         </div>
 
-        {/* Empty state */}
-        {posts.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-            className="text-center py-24"
-          >
-            <p className="text-muted-foreground text-lg font-sans">Aún no hay publicaciones. Vuelve pronto.</p>
-          </motion.div>
+        {filtered.length === 0 && (
+          <p className="py-24 text-center text-lg text-muted-foreground">
+            Aún no hay publicaciones. Vuelve pronto.
+          </p>
         )}
       </div>
     </div>

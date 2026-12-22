@@ -1,0 +1,46 @@
+---
+title: "OwlParking: Top 100 de 633 equipos en el Hackatón México"
+summary: "Un mes para convertir cualquier parquímetro de monedas en uno digital con CoDi, usando solo una calcomanía con QR."
+image: "/assets/projects-screenshots/owlparking/mockup.png"
+author: "Josué Martínez"
+category: "Competencias"
+order: 2
+---
+
+El **Hackatón México 2026** fue un reto nacional de un mes, del 14 de noviembre al 15 de diciembre, para crear experiencias de pago digital con **CoDi** y la API de **pey**. Nuestro proyecto, **OwlParking**, quedó en el **Top 100 de 633 equipos**.
+
+## El problema
+
+Muchos centros urbanos en México siguen cobrando el estacionamiento con parquímetros de monedas. Solo en el Centro de Hermosillo hay alrededor de 500. El conductor necesita cambio y el organismo maneja efectivo. Cambiar todos los aparatos es caro.
+
+## La idea
+
+**Convertir cualquier parquímetro en uno digital con una calcomanía.** Escaneas el QR, capturas tu placa, pagas con CoDi y listo: sin monedas, sin descargar una app y sin registrarte.
+
+- **Conductor:** recibe un cobro CoDi en la app de su banco. Al aceptarlo, su tiempo empieza a correr y lo ve en vivo. Puede extenderlo antes de que venza.
+- **Inspector:** busca una placa o un parquímetro y sabe al instante si hay tiempo pagado.
+- **Organismo:** ve pagos, ingresos y ocupación en vivo en un mapa, configura tarifas e imprime las calcomanías.
+
+![Inicio, pago y consulta de tiempo en OwlParking](/assets/projects-screenshots/owlparking/mockup-verde.png)
+
+## Cómo está hecho
+
+- **ASP.NET Core 10** con Razor Pages y minimal API, y **SignalR** para que el celular, el inspector y el panel se actualicen solos.
+- **EF Core y PostgreSQL**, desplegado con **Docker** en Railway.
+- JavaScript simple, sin frameworks, y **Leaflet** con OpenStreetMap para los mapas.
+- Pruebas con **xUnit**.
+
+## Lo más difícil: cobrar de verdad
+
+Los cobros de la demo son reales, de centavos. Eso obliga a hacer bien la parte que no se ve:
+
+- **Webhooks firmados.** Verificamos la firma de cada aviso de pago y guardamos su id para no procesar el mismo pago dos veces.
+- **Conciliación.** Si un webhook no llega, una tarea consulta la transacción en pey antes de volver a cobrar.
+- **Respaldos.** Si el cobro al celular no llega, se puede pagar con un QR CoDi desde otro celular o con un link de pago.
+- **Privacidad.** Solo se guarda lo necesario para cobrar y verificar, y a los 30 días se anonimiza.
+
+## Lo que aprendí
+
+Integrar pagos reales te obliga a pensar en todo lo que puede salir mal: avisos repetidos, avisos que nunca llegan, montos que no cuadran. Diseñar para esos casos fue lo que más me enseñó del proyecto.
+
+Puedes probar la [demo](https://owl-parking-production.up.railway.app/) (usa datos inventados).

@@ -8,7 +8,12 @@ const metadataSchema = z.object({
   summary: z.string().trim().min(1),
   image: z.string().trim().min(1).optional(),
   author: z.string().trim().min(1).optional(),
+  category: z.enum(["Competencias", "Proyectos", "Escuela"]).default("Escuela"),
+  // Lower numbers come first; posts without an order go last.
+  order: z.number().int().optional(),
 });
+
+export type BlogMetadata = z.infer<typeof metadataSchema>;
 
 function getBlogsDirectory() {
   return path.join(process.cwd(), "src/content/blogs");
@@ -31,7 +36,8 @@ export function getBlogPosts() {
     .map((file) => ({
       ...readMDXFile(path.join(dir, file)),
       slug: path.basename(file, ".mdx"),
-    }));
+    }))
+    .sort((a, b) => (a.metadata.order ?? 999) - (b.metadata.order ?? 999));
 }
 
 export function getBlogPost(slug: string) {

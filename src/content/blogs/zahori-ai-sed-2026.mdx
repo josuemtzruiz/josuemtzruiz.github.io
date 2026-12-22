@@ -1,0 +1,49 @@
+---
+title: "Zahorí: cómo quedamos 2.º lugar en AI-SED 2026"
+summary: "Cinco estudiantes de Sistemas, cero experiencia en electrónica y un detector de fugas de agua para Hermosillo. Lo que construimos y lo que aprendimos."
+image: "/assets/logros/aised-2026-grupal-chancitos.webp"
+author: "Josué Martínez"
+category: "Competencias"
+order: 1
+---
+
+En Hermosillo se reportan entre 50 y 60 fugas de agua cada día. Muchas corren bajo el pavimento sin que nadie las vea, hasta que el agua sale a la calle. Ese fue el problema que elegimos para **AI-SED 2026** (AI Smart Electronic Design), el reto de diseño de PCBs con inteligencia artificial de la Universidad de Sonora.
+
+Llegamos como el equipo **Chancitos**: cinco estudiantes de Ingeniería en Sistemas de Información. No somos de electrónica, así que tomamos las 50 horas de capacitación del reto y aprendimos sobre la marcha lo que hacía falta de circuitos, sensores y redes de agua.
+
+## El reto
+
+Diseñar el PCB de un dispositivo industrial e integrar IA para optimizar su diseño o su funcionamiento. Se evaluaba la calidad del PCB, la integración de la IA, la aplicabilidad industrial, la claridad técnica y la defensa final. Participaron **458 estudiantes en 119 equipos** de 33 instituciones.
+
+## Nuestra respuesta: Zahorí
+
+Un zahorí es quien encuentra agua escondida bajo la tierra; el nuestro encuentra la que se escapa. Es un nodo con batería que se instala en las cajas de válvulas que ya existen en la calle:
+
+- Mide la presión del tubo **cada 15 minutos**.
+- Compara cada lectura con lo normal de ese punto a esa hora, aprendido de su propio historial.
+- Si la caída se sostiene, **avisa por radio LoRaWAN** al organismo de agua.
+- Un modelo central separa las fugas del consumo normal y de los cortes, y señala los tramos de tubo más probables.
+
+![Placa de Zahorí en 3D](/assets/projects-screenshots/zahori/zahori-placa.webp)
+
+## La placa
+
+La diseñamos en **Proteus**: cuatro capas y 81 componentes, con un microcontrolador RP2354A, un sensor de presión industrial y un módem LoRaWAN Wio-E5. Según nuestros cálculos, la batería debería durar cerca de cinco años.
+
+La parte de la que más orgullosos estamos es el **puente MCP entre Claude y Proteus**. El MCP oficial de Proteus no tenía herramientas para el layout del PCB, así que construimos las nuestras: colocar piezas por zonas, rutear y verificar. Con ellas, Claude reconstruyó la placa desde cero con **0 errores DRC y 28 de 28 pruebas previas a producción**.
+
+![Esquemático de Zahorí](/assets/projects-screenshots/zahori/zahori-esquematico.webp)
+
+## El resultado
+
+Quedamos **1.º de 31 equipos en la evaluación de los jueces** (503.25 de 595 puntos) y **2.º lugar en la final** del 25 de noviembre, entre cinco finalistas, con un premio de $15,000 MXN.
+
+## Lo que aprendí
+
+- **No saber de un tema no es razón para no entrar.** Aprender rápido y preguntar mucho nos llevó más lejos de lo que esperábamos.
+- **Medir antes de optimizar.** El reto pedía justificar cada decisión de la placa con parámetros de referencia, y eso cambió cómo diseñamos.
+- **La IA rinde más con buenas herramientas.** Claude no sabía hacer el layout hasta que le dimos las herramientas correctas.
+
+## Lo que sigue
+
+Lo que empezó como Chancitos sigue ahora como **[VSense](https://vsense.site/)**. El siguiente paso es fabricar los primeros nodos y probarlos en la calle con datos reales. Puedes ver más en la [página de Zahorí](https://vsense.site/zahori.html).

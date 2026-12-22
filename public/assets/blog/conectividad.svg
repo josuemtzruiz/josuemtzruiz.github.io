@@ -1,19 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f172a"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120"/>
       <stop offset="1" stop-color="#1e293b"/>
     </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
   </defs>
-  <rect width="1200" height="630" fill="url(#g)"/>
-  <line x1="870" y1="390" x2="1110" y2="390" stroke="#64748b" stroke-width="6"/>
-  <g stroke="#ff9a5a" stroke-width="18" stroke-linecap="round">
-    <line x1="905" y1="390" x2="905" y2="300"/>
-    <line x1="965" y1="390" x2="965" y2="235"/>
-    <line x1="1025" y1="390" x2="1025" y2="330"/>
-    <line x1="1085" y1="390" x2="1085" y2="195"/>
-  </g>
-  <text x="80" y="270" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="bold" fill="#f8fafc">Análisis de conectividad</text>
-  <text x="80" y="330" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#94a3b8">y hábitos digitales</text>
-  <text x="80" y="404" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#64748b">Josué Martínez · 4to semestre · Análisis de Datos I</text>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <text x="80" y="120" font-family="Arial, Helvetica, sans-serif" font-size="26" letter-spacing="6" fill="#94a3b8">ESCUELA · UNISON</text>
+  <text x="80" y="560" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="700" fill="#f8fafc">Conectividad</text>
+  <text x="80" y="630" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#94a3b8">Análisis de datos de 184 estudiantes</text>
 </svg>
