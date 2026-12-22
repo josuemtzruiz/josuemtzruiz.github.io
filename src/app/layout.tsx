@@ -24,37 +24,20 @@ const unbounded = Unbounded({
   display: "swap",
 });
 
+// Site-wide defaults. Each page adds its own title, description, canonical and
+// share image with pageMetadata().
 export const metadata: Metadata = {
-  // pins every relative/OG url to the .dev origin so nothing canonicalises back to .site
   metadataBase: new URL(config.site),
-  alternates: { canonical: "./" },
   title: config.title,
   description: config.description.long,
+  applicationName: config.fullName,
   keywords: config.keywords,
-  authors: [{ name: config.fullName }],
-  openGraph: {
-    title: config.title,
-    description: config.description.short,
-    url: config.site,
-    images: [
-      {
-        url: config.ogImg,
-        width: 800,
-        height: 600,
-        alt: "Portfolio preview",
-      },
-    ],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: config.title,
-    description: config.description.short,
-    images: [config.ogImg],
-  },
+  authors: [{ name: config.fullName, url: config.site }],
+  creator: config.fullName,
   robots: {
     index: true,
     follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
 };
 

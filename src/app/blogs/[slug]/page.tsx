@@ -7,6 +7,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import RevealAnimation from "@/components/reveal-animations";
 import FigmaEmbed from "@/components/figma-embed";
+import BlogImage from "@/components/blog-image";
+import JsonLd from "@/components/json-ld";
+import { pageMetadata, postJsonLd, postPath, postShareImage, toPostSeo } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return getBlogPosts().map((post) => ({ slug: post.slug }));
@@ -16,11 +19,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) notFound();
-  return {
-    title: `${post.metadata.title} | Josué Martínez Ruiz`,
-    description: post.metadata.summary,
-    openGraph: post.metadata.image ? { images: [post.metadata.image] } : undefined,
-  };
+  const { title, seoTitle, summary, category, date, updated } = post.metadata;
+  return pageMetadata({
+    title: seoTitle ?? title,
+    description: summary,
+    path: postPath(slug),
+    image: postShareImage(slug),
+    imageAlt: title,
+    type: "article",
+    publishedTime: date,
+    modifiedTime: updated,
+    section: category,
+  });
 }
 
 function estimateReadTime(content: string) {
@@ -77,8 +87,7 @@ const components = {
   // MDX wraps images in <p>, so use spans (valid inside <p>) instead of figure.
   img: ({ alt, src }: any) => (
     <span className="my-10 block">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt ?? ""} loading="lazy" className="block w-full rounded-xl border border-border" />
+      <BlogImage src={src} alt={alt} className="rounded-xl" />
       {alt && <span className="mt-3 block text-center text-sm text-muted-foreground">{alt}</span>}
     </span>
   ),
@@ -94,14 +103,16 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   if (!post) notFound();
   const readTime = estimateReadTime(post.content);
 
-  const others = getBlogPosts().filter((p) => p.slug !== slug);
-  const related = [
-    ...others.filter((p) => p.metadata.category === post.metadata.category),
-    ...others.filter((p) => p.metadata.category !== post.metadata.category),
-  ].slice(0, 2);
+  // The next two posts, wrapping around, so every post is linked from others.
+  const posts = getBlogPosts();
+  const position = posts.findIndex((p) => p.slug === slug);
+  const related = [1, 2]
+    .map((offset) => posts[(position + offset) % posts.length])
+    .filter((p, i, list) => p.slug !== slug && list.indexOf(p) === i);
 
   return (
     <div className="relative min-h-screen font-sans">
+      <JsonLd data={postJsonLd(toPostSeo({ slug, metadata: post.metadata }))} />
       <ScrollProgress className="bg-foreground" />
 
       <div className="container mx-auto max-w-[760px] px-4 pt-32 pb-24">
@@ -138,12 +149,14 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
         {post.metadata.image && (
           <RevealAnimation delay={0.15}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={post.metadata.image}
-              alt=""
-              className="mb-14 aspect-video w-full rounded-2xl border border-border object-cover object-center"
-            />
+            <div className="mb-14">
+              <BlogImage
+                src={post.metadata.image}
+                alt={post.metadata.title}
+                priority
+                className="aspect-video rounded-2xl object-cover object-center"
+              />
+            </div>
           </RevealAnimation>
         )}
 

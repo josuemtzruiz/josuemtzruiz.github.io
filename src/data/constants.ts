@@ -247,7 +247,7 @@ export const EXPERIENCE: Experience[] = [
     description: [
       "Estudiante de Ingeniería en Sistemas de Información en la Universidad de Sonora (UNISON).",
       "Proyectos académicos de desarrollo de software, bases de datos y estructuras de datos.",
-      "Competencias en 2026: 2.º lugar en AI-SED, Top 100 del Hackatón México y NASA Space Apps Challenge en Phoenix.",
+      "Competencias en 2026: 2.º lugar en AI-SED, Top 82 del Hackatón México y NASA Space Apps Challenge en Phoenix.",
       "Tecnologías: Java, Python, C#, VB, SQL y PostgreSQL.",
     ],
     skills: [
@@ -294,23 +294,21 @@ export const ACHIEVEMENTS: Achievement[] = [
     date: "Nov 2026",
     place: "Hermosillo, Sonora",
     project: "Zahorí",
-    image: "/assets/logros/aised-2026-grupal-chancitos.webp",
+    image: "/assets/logros/aised-2026-grupal-16x9.webp",
     imageAlt: "Equipo Chancitos en la premiación de AI-SED 2026",
     description: [
-      "Reto de diseño y optimización de PCBs con inteligencia artificial de la Universidad de Sonora: 119 equipos y 458 estudiantes de 33 instituciones.",
-      "1.º de 31 equipos en la evaluación de los jueces (503.25 de 595 puntos) y 2.º lugar en la final.",
+      "Reto de diseño de PCBs con inteligencia artificial de la Universidad de Sonora, con 119 equipos.",
+      "1.º de 31 en la evaluación de los jueces y 2.º lugar en la final.",
       "Con el equipo Chancitos (hoy VSense) diseñamos Zahorí, un nodo LoRaWAN que detecta fugas de agua en Hermosillo.",
-      "Capacitación de 50 horas en diseño de PCB, IA y visión de la industria (EDASIM).",
     ],
     links: [
       { label: "Reconocimiento", href: `${CERT}/ai-sed-2026-segundo-lugar.pdf`, kind: "certificate" },
-      { label: "Capacitación", href: `${CERT}/ai-sed-2026-capacitacion.pdf`, kind: "certificate" },
       { label: "Zahorí", href: "https://vsense.site/zahori.html", kind: "live" },
     ],
   },
   {
     id: "hackaton-mexico-2026",
-    result: "Top 100",
+    result: "Top 82",
     highlight: "de 633 equipos",
     medal: "top",
     event: "Hackatón México 2026",
@@ -327,6 +325,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     ],
     links: [
       { label: "Reconocimiento", href: `${CERT}/hackaton-mexico-2026-top100.pdf`, kind: "certificate" },
+      { label: "Resultados", href: "https://hackatonmexico.com/ganadores", kind: "live" },
       { label: "Demo", href: "https://owl-parking-production.up.railway.app/", kind: "live" },
     ],
   },

@@ -64,7 +64,7 @@ export default function BlogListClient({ posts }: { posts: Post[] }) {
         >
           <p className="mb-4 text-sm uppercase tracking-[0.2em] text-muted-foreground">Blog</p>
           <h1 className="font-display text-4xl leading-[1.05] tracking-tight md:text-6xl">
-            Lo que construyo
+            Lo que construyo{" "}
             <br />y lo que aprendo
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">

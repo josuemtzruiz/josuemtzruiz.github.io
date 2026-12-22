@@ -1,9 +1,9 @@
 const config = {
-  title: "Josué Martínez Ruiz | Desarrollador Full Stack",
+  title: "Josué Ignacio Martínez Ruiz | Desarrollador Full Stack",
   description: {
-    long: "Portafolio de Josué Martínez Ruiz, desarrollador full stack y cofundador de VSense en Hermosillo, Sonora. 2.º lugar en AI-SED 2026, Top 100 del Hackatón México 2026 y participante de NASA Space Apps 2026. Proyectos web, hardware con IA, videojuegos y más.",
+    long: "Portafolio de Josué Ignacio Martínez Ruiz, desarrollador full stack y cofundador de VSense en Hermosillo, Sonora. 2.º lugar en AI-SED 2026 y Top 82 del Hackatón México.",
     short:
-      "Josué Martínez Ruiz, desarrollador full stack y cofundador de VSense. Proyectos, logros y contacto.",
+      "Josué Ignacio Martínez Ruiz, desarrollador full stack y cofundador de VSense en Hermosillo, Sonora.",
   },
   keywords: [
     "Josué Martínez",
@@ -20,10 +20,11 @@ const config = {
     "C#",
     ".NET",
     "Unity",
-    "portfolio",
-    "developer",
-    "desarrollador",
-    "web development",
+    "Signal Lost",
+    "OwlParking",
+    "portafolio",
+    "desarrollador full stack",
+    "desarrollador web Hermosillo",
     "Java",
     "Python",
     "JavaScript",
@@ -41,9 +42,7 @@ const config = {
   githubUsername: "Lalocarrito",
   githubRepo: "lalocarrito.github.io",
 
-  get ogImg() {
-    return this.site + "/assets/seo/og-image.png";
-  },
+  ogImg: "/assets/seo/og-image.png",
   social: {
     linkedin: "https://www.linkedin.com/in/josuemtzruiz/",
     github: "https://github.com/Lalocarrito",

@@ -69,31 +69,36 @@ const PROJECT_SKILLS = {
   proteus: text("Proteus"),
   lorawan: text("LoRa"),
   ai: brand("Claude", "anthropic-mono.svg"),
-  figma: text("Figma"),
-  excel: text("Excel"),
-  pandas: text("Pandas"),
-  forms: text("Forms"),
-  inssider: text("inSSIDer"),
-  wifiman: text("WiFiman"),
 };
 
 const BASE = "/assets/projects-screenshots";
 
-export type Project = {
+type ProjectBase = {
   id: string;
   category: string;
   title: string;
   src: string;
+};
+
+/** Card that opens the project dialog. */
+export type DialogProject = ProjectBase & {
   screenshots: string[];
   skills: { frontend: Skill[]; backend: Skill[] };
-  content: React.ReactNode | any;
+  content: ReactNode;
   github?: string;
   live: string;
   /** Blog post with the full write-up, shown as a "Caso de estudio" button. */
   blog?: string;
-  /** Overrides the "Frontend" / "Backend" labels for non-software projects. */
-  stackLabels?: { frontend?: string; backend?: string };
+  linkToBlog?: false;
 };
+
+/** Card that goes straight to its blog post, without a dialog. */
+export type BlogProject = ProjectBase & {
+  blog: string;
+  linkToBlog: true;
+};
+
+export type Project = DialogProject | BlogProject;
 
 const Highlight = ({ children }: { children: ReactNode }) => (
   <span className="inline-block rounded-full border border-border bg-secondary/40 px-3 py-1 text-xs font-medium not-italic">
@@ -106,7 +111,7 @@ const projects: Project[] = [
     id: "zahori",
     category: "Hardware + IA · 2.º lugar AI-SED 2026",
     title: "Zahorí — VSense",
-    src: `${BASE}/zahori/zahori-placa.webp`,
+    src: `${BASE}/zahori/placa.webp`,
     screenshots: [],
     skills: {
       frontend: [PROJECT_SKILLS.proteus, PROJECT_SKILLS.lorawan],
@@ -140,10 +145,8 @@ const projects: Project[] = [
         </TypographyP>
         <SlideShow
           images={[
-            `${BASE}/zahori/zahori-placa.webp`,
-            `${BASE}/zahori/zahori-3d.webp`,
+            `${BASE}/zahori/placa.webp`,
             `${BASE}/zahori/zahori-pcb-2d.webp`,
-            `${BASE}/zahori/zahori-esquematico.webp`,
           ]}
         />
       </div>
@@ -151,7 +154,7 @@ const projects: Project[] = [
   },
   {
     id: "owlparking",
-    category: "Aplicación web · Top 100 Hackatón México",
+    category: "Aplicación web · Top 82 Hackatón México",
     title: "OwlParking",
     src: `${BASE}/owlparking/mockup.png`,
     screenshots: [],
@@ -172,7 +175,7 @@ const projects: Project[] = [
           Paga el parquímetro con CoDi: sin monedas, sin app y sin registro.
         </TypographyP>
         <div className="flex flex-wrap justify-center gap-2 my-4">
-          <Highlight>Top 100 de 633 equipos</Highlight>
+          <Highlight>Top 82 de 633 equipos</Highlight>
           <Highlight>Hackatón México 2026</Highlight>
         </div>
         <TypographyP className="font-mono">
@@ -190,7 +193,9 @@ const projects: Project[] = [
         <SlideShow
           images={[
             `${BASE}/owlparking/mockup.png`,
-            `${BASE}/owlparking/mockup-verde.png`,
+            `${BASE}/owlparking/panel-organismo.webp`,
+            `${BASE}/owlparking/inspector.webp`,
+            `${BASE}/owlparking/panel-pagos.webp`,
           ]}
         />
       </div>
@@ -231,10 +236,14 @@ const projects: Project[] = [
         </TypographyP>
         <SlideShow
           images={[
-            `${BASE}/signal-lost/landing.png`,
+            `${BASE}/signal-lost/juego-rover.webp`,
+            `${BASE}/signal-lost/juego-cables.webp`,
+            `${BASE}/signal-lost/juego-viaje.webp`,
+            `${BASE}/signal-lost/juego-terminal.webp`,
+            `${BASE}/signal-lost/juego-pala.webp`,
+            `${BASE}/signal-lost/juego-mision-completa.webp`,
             `${BASE}/signal-lost/asc-final-demo.jpg`,
             `${BASE}/signal-lost/asc-team-table.jpg`,
-            `${BASE}/signal-lost/asc-sharing.jpg`,
           ]}
         />
       </div>
@@ -348,139 +357,27 @@ const projects: Project[] = [
   },
   {
     id: "estudio-wlan",
-    category: "Redes · Comunicación de Datos II",
+    category: "Redes · Wi-Fi",
     title: "Estudio de sitio WLAN",
     src: `${BASE}/estudio-wlan/cover.webp`,
-    screenshots: [],
-    skills: {
-      frontend: [PROJECT_SKILLS.inssider, PROJECT_SKILLS.wifiman],
-      backend: [],
-    },
-    stackLabels: { frontend: "Herramientas" },
-    live: "#",
     blog: "/blogs/estudio-wlan/",
-    content: (
-      <div>
-        <TypographyP className="font-mono text-2xl text-center">
-          Cómo se comporta el Wi-Fi de una casa real: 2.4 GHz contra 5 GHz,
-          piso por piso.
-        </TypographyP>
-        <div className="flex flex-wrap justify-center gap-2 my-4">
-          <Highlight>Mapas de calor con LiDAR</Highlight>
-          <Highlight>Equipo de 4</Highlight>
-        </div>
-        <TypographyP className="font-mono">
-          Con inSSIDer analizamos más de 15 redes vecinas: canales, solapamiento
-          y seguridad (ninguna usaba WPA3 y las de modo mixto aún permiten
-          TKIP). Medimos la señal de ambas bandas a 1, 2, 5 y 10 metros del
-          módem.
-        </TypographyP>
-        <TypographyP className="font-mono">
-          Con WiFiman y el LiDAR de un celular levantamos el plano de la casa y
-          generamos un mapa de calor por piso. La banda de 5 GHz llega a -21 dBm
-          junto al módem, pero cae a -82 dBm en planta baja por la losa de
-          concreto; la de 2.4 GHz se mantiene en -66 dBm y cubre toda la casa.
-        </TypographyP>
-        <SlideShow
-          images={[
-            `${BASE}/estudio-wlan/cover.webp`,
-            `${BASE}/estudio-wlan/planta-alta.webp`,
-            `${BASE}/estudio-wlan/planta-baja.webp`,
-            `${BASE}/estudio-wlan/canales.webp`,
-          ]}
-        />
-      </div>
-    ),
+    linkToBlog: true,
   },
   {
     id: "conectividad",
     category: "Análisis de datos · Estadística",
     title: "Conectividad estudiantil",
     src: `${BASE}/conectividad/cover.webp`,
-    screenshots: [],
-    skills: {
-      frontend: [PROJECT_SKILLS.python, PROJECT_SKILLS.pandas, PROJECT_SKILLS.excel],
-      backend: [PROJECT_SKILLS.forms],
-    },
-    stackLabels: { frontend: "Análisis", backend: "Recolección" },
-    live: "#",
     blog: "/blogs/conectividad/",
-    content: (
-      <div>
-        <TypographyP className="font-mono text-2xl text-center">
-          ¿Recibes la velocidad que pagas? Encuesta a 184 estudiantes de la
-          UNISON.
-        </TypographyP>
-        <div className="flex flex-wrap justify-center gap-2 my-4">
-          <Highlight>n = 184</Highlight>
-          <Highlight>Pruebas de hipótesis y regresión</Highlight>
-        </div>
-        <TypographyP className="font-mono">
-          Diseñamos una encuesta de 16 reactivos para alumnos de Ciencias de la
-          Computación, con muestreo aleatorio simple y 95% de confianza. La
-          limpieza y el análisis los hicimos en Python con Pandas, NumPy, SciPy,
-          Matplotlib y Seaborn.
-        </TypographyP>
-        <TypographyP className="font-mono">
-          El costo explica cerca de la mitad de la velocidad real (r = 0.71,
-          R² = 0.50); quienes usan Ethernet reportan significativamente menos
-          fallas que en Wi-Fi 2.4 GHz, y la cantidad de dispositivos casi no
-          influye. Lo que más baja la satisfacción es cuánto tarda el proveedor
-          en resolver una falla (r = -0.49).
-        </TypographyP>
-        <SlideShow
-          images={[
-            `${BASE}/conectividad/cover.webp`,
-            `${BASE}/conectividad/correlaciones.webp`,
-            `${BASE}/conectividad/prueba-ethernet-wifi.webp`,
-          ]}
-        />
-      </div>
-    ),
+    linkToBlog: true,
   },
   {
     id: "capguess",
     category: "Diseño UI/UX · Figma",
     title: "CapGuess",
     src: `${BASE}/capguess/cover.webp`,
-    screenshots: [],
-    skills: {
-      frontend: [PROJECT_SKILLS.figma],
-      backend: [],
-    },
-    stackLabels: { frontend: "Diseño" },
-    live: "https://www.figma.com/proto/Qy5lF8vuz8sZK9Gf41nLCY/CapGuess---Portafolio?node-id=3-389",
     blog: "/blogs/capguess/",
-    content: (
-      <div>
-        <TypographyP className="font-mono text-2xl text-center">
-          Un juego para que niños de 10 a 12 años aprendan capitales y estados
-          jugando.
-        </TypographyP>
-        <div className="flex flex-wrap justify-center gap-2 my-4">
-          <Highlight>Prototipo interactivo</Highlight>
-          <Highlight>25 pantallas</Highlight>
-        </div>
-        <TypographyP className="font-mono">
-          Diseñé el flujo completo en Figma: perfil de explorador, elección de
-          país y dificultad, preguntas de opción múltiple con vidas y pistas,
-          datos curiosos al acertar, un modo de adivinar con letras, progreso
-          con mapa y logros.
-        </TypographyP>
-        <TypographyP className="font-mono">
-          Botones grandes, colores vivos y componentes reutilizables pensados
-          para niños. El prototipo se puede recorrer como si fuera la app real.
-        </TypographyP>
-        <SlideShow
-          images={[
-            `${BASE}/capguess/cover.webp`,
-            `${BASE}/capguess/perfil-pais-dificultad.webp`,
-            `${BASE}/capguess/vidas-y-pistas.webp`,
-            `${BASE}/capguess/letras-progreso-logros.webp`,
-          ]}
-        />
-      </div>
-    ),
+    linkToBlog: true,
   },
 ];
 

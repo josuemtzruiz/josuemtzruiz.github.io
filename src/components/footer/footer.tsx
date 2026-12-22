@@ -18,7 +18,7 @@ function Footer() {
       <p className="relative z-10 text-xs text-gray-500 dark:text-gray-400">
         ©{" "}
         <CopyrightYear />{" "}
-        {config.author}. Todos los derechos reservados. ·{" "}
+        {config.fullName}. Todos los derechos reservados. ·{" "}
         <a
           href="https://github.com/Naresh-Khatri/3d-portfolio"
           target="_blank"
@@ -29,7 +29,7 @@ function Footer() {
         </a>
       </p>
       <SocialMediaButtons />
-      <nav className="flex gap-4 sm:gap-6 z-10">
+      <nav className="flex flex-wrap justify-center sm:gap-6 z-10">
         {footer.map((link, index) => {
           const { title, href } = link;
 

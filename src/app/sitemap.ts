@@ -1,32 +1,22 @@
 import type { MetadataRoute } from "next";
-import { config } from "@/data/config";
 import { getBlogPosts } from "@/lib/mdx";
+import { absoluteUrl, postPath } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
+// URLs keep the trailing slash: without it GitHub Pages answers with a redirect.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getBlogPosts().map((post) => ({
-    url: `${config.site}/blogs/${post.slug}`,
-    changeFrequency: "yearly" as const,
-    priority: 0.5,
-  }));
+  const posts = getBlogPosts();
+  const latest = posts.map((p) => p.metadata.updated).sort().at(-1);
 
   return [
-    {
-      url: config.site,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${config.site}/blogs`,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${config.site}/resume`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    ...posts,
+    { url: absoluteUrl("/"), lastModified: latest },
+    { url: absoluteUrl("/resume/"), lastModified: latest },
+    { url: absoluteUrl("/blogs/"), lastModified: latest },
+    ...posts.map((post) => ({
+      url: absoluteUrl(postPath(post.slug)),
+      lastModified: post.metadata.updated,
+      ...(post.metadata.image && { images: [absoluteUrl(post.metadata.image)] }),
+    })),
   ];
 }

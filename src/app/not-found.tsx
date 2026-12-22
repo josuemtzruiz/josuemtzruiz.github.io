@@ -6,6 +6,7 @@ import React, { Suspense } from "react";
 export const metadata: Metadata = {
   title: "404 - Página no encontrada",
   description: "La página que buscas no existe o ha sido movida.",
+  robots: { index: false, follow: true },
 };
 
 const NotFoundPage = () => {

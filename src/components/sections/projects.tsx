@@ -29,55 +29,71 @@ const ProjectsSection = () => {
   );
 };
 
-const ProjectCard = ({ project }: { project: Project }) => {
+const CardPreview = ({ project }: { project: Project }) => {
   const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <div
+      className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
+      style={{ aspectRatio: "3/2" }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsHovered(true)}
+      onBlur={() => setIsHovered(false)}
+    >
+      {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
+          the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
+      <ScrollingPreview
+        src={project.src}
+        alt={project.title}
+        bg={`/assets/backgrounds/${project.id}.jpg`}
+        isHovered={isHovered}
+      />
+      <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
+        <div className="flex flex-col h-full items-start justify-end p-4">
+          <div className="text-lg text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
+            {project.title}
+          </div>
+          <div className="text-xs bg-primary text-primary-foreground rounded-lg w-fit px-2">
+            {project.category}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ProjectCard = ({ project }: { project: Project }) => {
+  if (project.linkToBlog) {
+    return (
+      <div className="flex items-center justify-center">
+        <Link href={project.blog} className="flex justify-center w-full">
+          <CardPreview project={project} />
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="flex items-center justify-center">
       <ResponsiveDialog>
         <ResponsiveDialogTrigger className="bg-transparent flex justify-center w-full">
-          <div
-            className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
-            style={{ aspectRatio: "3/2" }}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            onFocus={() => setIsHovered(true)}
-            onBlur={() => setIsHovered(false)}
-          >
-            {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
-                the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
-            <ScrollingPreview
-              src={project.src}
-              alt={project.title}
-              bg={`/assets/backgrounds/${project.id}.jpg`}
-              isHovered={isHovered}
-            />
-            <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
-              <div className="flex flex-col h-full items-start justify-end p-4">
-                <div className="text-lg text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
-                  {project.title}
-                </div>
-                <div className="text-xs bg-primary text-primary-foreground rounded-lg w-fit px-2">
-                  {project.category}
-                </div>
-              </div>
-            </div>
-          </div>
+          <CardPreview project={project} />
         </ResponsiveDialogTrigger>
 
         <ResponsiveDialogContent className="md:max-w-4xl md:h-[85vh] md:!flex md:flex-col md:overflow-hidden md:p-0 md:gap-0">
           {/* Sticky header */}
-          <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-8 py-5">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center gap-4 min-w-0">
-                <h4 className="font-display text-xl md:text-2xl font-bold text-foreground tracking-tight truncate">
+          <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-2 py-4 md:px-8 md:py-5">
+            <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
+              <div className="flex min-w-0 max-w-full flex-col items-start gap-2 md:flex-row md:items-center md:gap-4">
+                <h4 className="font-display text-xl md:text-2xl font-bold text-foreground tracking-tight md:truncate">
                   {project.title}
                 </h4>
-                <span className="shrink-0 text-[11px] uppercase tracking-widest text-muted-foreground border border-border rounded-full px-3 py-0.5">
+                <span className="md:shrink-0 text-[11px] uppercase tracking-wider md:tracking-widest text-muted-foreground border border-border rounded-full px-3 py-0.5">
                   {project.category}
                 </span>
               </div>
-              <div className="shrink-0 flex items-center gap-4">
+              <div className="shrink-0 flex flex-wrap items-center gap-2 md:gap-4">
                 {project.github && project.github !== "#" && (
                   <Link
                     href={project.github}
@@ -97,7 +113,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                     className="flex items-center gap-2 border border-border text-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-secondary transition-colors"
                   >
                     <BookOpen className="w-4 h-4" />
-                    <span className="hidden sm:inline">Caso de estudio</span>
+                    Caso de estudio
                   </Link>
                 )}
                 {project.live && project.live !== "#" && (
@@ -117,7 +133,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
             className="flex-1 overflow-y-auto overscroll-contain"
             data-lenis-prevent
           >
-            <div className="px-8 py-8">
+            <div className="px-2 py-6 md:px-8 md:py-8">
               {/* Tech stack */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
@@ -128,7 +144,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 {project.skills.frontend?.length > 0 && (
                   <div className="flex flex-col items-center md:items-start gap-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      {project.stackLabels?.frontend ?? "Frontend"}
+                      Frontend
                     </span>
                     <FloatingDock items={project.skills.frontend} />
                   </div>
@@ -136,7 +152,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 {project.skills.backend?.length > 0 && (
                   <div className="flex flex-col items-center md:items-start gap-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      {project.stackLabels?.backend ?? "Backend"}
+                      Backend
                     </span>
                     <FloatingDock items={project.skills.backend} />
                   </div>

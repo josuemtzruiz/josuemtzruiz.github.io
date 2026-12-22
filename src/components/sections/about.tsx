@@ -68,7 +68,7 @@ const AboutSection = () => {
               VSense
             </a>
             , donde creamos Zahorí, un detector de fugas de agua que ganó el
-            2.º lugar en AI-SED 2026. En 2026 también quedé en el Top 100 del
+            2.º lugar en AI-SED 2026. En 2026 también quedé en el Top 82 del
             Hackatón México con OwlParking y participé en NASA Space Apps
             Challenge en Phoenix con Signal Lost.
           </p>

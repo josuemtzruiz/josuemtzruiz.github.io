@@ -6,7 +6,11 @@ import { z } from "zod";
 const metadataSchema = z.object({
   title: z.string().trim().min(1),
   summary: z.string().trim().min(1),
+  /** Shorter title for search results, where long ones get cut. */
+  seoTitle: z.string().trim().min(1).optional(),
   image: z.string().trim().min(1).optional(),
+  date: z.string().date(),
+  updated: z.string().date(),
   author: z.string().trim().min(1).optional(),
   category: z.enum(["Competencias", "Proyectos", "Escuela"]).default("Escuela"),
   // Lower numbers come first; posts without an order go last.

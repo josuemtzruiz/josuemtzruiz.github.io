@@ -1,8 +1,11 @@
 ---
 title: "Ferretería UNISON — Caso de estudio y diseño de sistema"
+seoTitle: "Ferretería UNISON en Figma"
 summary: "Análisis, requerimientos y diseño de interfaz de un sistema de ventas e inventario para una ferretería (Figma)."
-image: "/assets/blog/ferreteria.svg"
-author: "Josué Martínez"
+image: "/assets/projects-screenshots/ferreteria/login.webp"
+author: "Josué Ignacio Martínez Ruiz"
+date: "2026-10-09"
+updated: "2026-12-21"
 category: "Escuela"
 order: 4
 ---
@@ -10,6 +13,8 @@ order: 4
 La **Ferretería UNISON** manejaba sus ventas y su control de inventario en **papel y hojas de cálculo**, lo que provocaba errores de conteo, pérdida de ventas por falta de inventario, dificultad para generar reportes, control manual de proveedores y lentitud en el cobro. El objetivo: diseñar un sistema que automatizara sus procesos.
 
 **Objetivos del sistema:** controlar inventario, registrar ventas, administrar proveedores, generar reportes y mejorar la atención al cliente.
+
+![Menú del administrador, con accesos y ventas semanales](/assets/projects-screenshots/ferreteria/menu.webp)
 
 ## Requerimientos funcionales
 
@@ -32,6 +37,10 @@ La **Ferretería UNISON** manejaba sus ventas y su control de inventario en **pa
 - Registrar entrada de mercancía (cantidad solicitada vs. recibida, con firma digital del repartidor).
 - Copias de seguridad manuales y respaldos automáticos diarios.
 
+![Pantalla de venta: productos por categoría y ticket en curso](/assets/projects-screenshots/ferreteria/venta.webp)
+
+![Cobro en efectivo con el cambio a devolver](/assets/projects-screenshots/ferreteria/cobro.webp)
+
 ## Requerimientos no funcionales
 
 - Cobro fácil y rápido (escaneo de QR y códigos de barras).
@@ -46,7 +55,13 @@ La **Ferretería UNISON** manejaba sus ventas y su control de inventario en **pa
 
 ## Diseño de la interfaz
 
-Diseñamos la interfaz en **Figma**. Aquí puedes recorrer el prototipo interactivo:
+Diseñamos la interfaz en **Figma**. El inventario marca en rojo los artículos con stock bajo, y cada alta o cambio se hace en un modal sin salir de la pantalla.
+
+![Inventario con stock total, stock bajo y filtros por categoría](/assets/projects-screenshots/ferreteria/inventario.webp)
+
+![Alta de un producto nuevo](/assets/projects-screenshots/ferreteria/nuevo-producto.webp)
+
+Aquí puedes recorrer el prototipo interactivo:
 
 <FigmaEmbed src="https://www.figma.com/proto/ZPrmXOwlIqRrJq942UrBid/Ferreter%C3%ADa-UNISON?node-id=91-16" title="Ferretería UNISON — Prototipo en Figma" />
 

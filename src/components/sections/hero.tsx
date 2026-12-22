@@ -27,11 +27,15 @@ const HeroSection = () => {
             "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
             "col-span-1",
             "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "pt-28 sm:pb-16 md:p-20 lg:p-24 xl:p-28"
+            "px-5 pt-28 sm:pb-16 md:p-20 lg:p-24 xl:p-28"
           )}
         >
-          {!isLoading && (
-            <div className="flex flex-col">
+          {/* Rendered (hidden) while loading too, so the name and links are in the
+              HTML search engines read. The new key replays the entrance. */}
+            <div
+              key={isLoading ? "loading" : "ready"}
+              className={cn("flex flex-col", isLoading && "invisible")}
+            >
               <div>
                 <BlurIn delay={0.7}>
                   <p
@@ -51,13 +55,13 @@ const HeroSection = () => {
                       <h1
                         className={cn(
                           "-ml-[6px] leading-none text-transparent text-slate-800 text-left",
-                          "font-bold text-7xl md:text-7xl lg:text-8xl xl:text-9xl",
+                          "font-bold text-[min(15.2vw,4.5rem)] md:text-7xl lg:text-8xl xl:text-9xl",
                           "cursor-default text-edge-outline font-display "
                         )}
                       >
-                        {config.author.split(" ")[0]}
-                        <br className="md:block hiidden" />
-                        {config.author.split(" ")[1]}
+                        Josué <span className="sr-only">Ignacio </span>
+                        <br />
+                        Martínez<span className="sr-only"> Ruiz</span>
                       </h1>
                     </TooltipTrigger>
                     <TooltipContent
@@ -107,7 +111,7 @@ const HeroSection = () => {
                       target="_blank"
                       className="cursor-can-hover"
                     >
-                      <Button variant={"outline"}>
+                      <Button variant={"outline"} aria-label="GitHub de Josué Martínez">
                         <SiGithub size={24} />
                       </Button>
                     </Link>
@@ -116,7 +120,7 @@ const HeroSection = () => {
                       target="_blank"
                       className="cursor-can-hover"
                     >
-                      <Button variant={"outline"}>
+                      <Button variant={"outline"} aria-label="LinkedIn de Josué Martínez">
                         <SiLinkedin size={24} />
                       </Button>
                     </Link>
@@ -124,7 +128,6 @@ const HeroSection = () => {
                 </div>
               </div>
             </div>
-          )}
         </div>
         <div className="grid col-span-1"></div>
       </div>
