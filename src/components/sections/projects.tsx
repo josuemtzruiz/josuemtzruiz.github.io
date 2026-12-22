@@ -7,7 +7,7 @@ import {
 } from "../ui/responsive-dialog";
 import { FloatingDock } from "../ui/floating-dock";
 import Link from "next/link";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, BookOpen, Github } from "lucide-react";
 import { motion } from "motion/react";
 
 import projects, { Project } from "@/data/projects";
@@ -90,6 +90,16 @@ const ProjectCard = ({ project }: { project: Project }) => {
                     Código
                   </Link>
                 )}
+                {project.blog && (
+                  <Link
+                    href={project.blog}
+                    aria-label="Leer el caso de estudio"
+                    className="flex items-center gap-2 border border-border text-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-secondary transition-colors"
+                  >
+                    <BookOpen className="w-4 h-4" />
+                    <span className="hidden sm:inline">Caso de estudio</span>
+                  </Link>
+                )}
                 {project.live && project.live !== "#" && (
                   <Link href={project.live} target="_blank">
                     <button className="group flex items-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-primary/80 transition-colors">
@@ -118,7 +128,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 {project.skills.frontend?.length > 0 && (
                   <div className="flex flex-col items-center md:items-start gap-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      Frontend
+                      {project.stackLabels?.frontend ?? "Frontend"}
                     </span>
                     <FloatingDock items={project.skills.frontend} />
                   </div>
@@ -126,7 +136,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 {project.skills.backend?.length > 0 && (
                   <div className="flex flex-col items-center md:items-start gap-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      Backend
+                      {project.stackLabels?.backend ?? "Backend"}
                     </span>
                     <FloatingDock items={project.skills.backend} />
                   </div>

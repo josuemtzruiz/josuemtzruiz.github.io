@@ -69,6 +69,12 @@ const PROJECT_SKILLS = {
   proteus: text("Proteus"),
   lorawan: text("LoRa"),
   ai: brand("Claude", "anthropic-mono.svg"),
+  figma: text("Figma"),
+  excel: text("Excel"),
+  pandas: text("Pandas"),
+  forms: text("Forms"),
+  inssider: text("inSSIDer"),
+  wifiman: text("WiFiman"),
 };
 
 const BASE = "/assets/projects-screenshots";
@@ -83,6 +89,10 @@ export type Project = {
   content: React.ReactNode | any;
   github?: string;
   live: string;
+  /** Blog post with the full write-up, shown as a "Caso de estudio" button. */
+  blog?: string;
+  /** Overrides the "Frontend" / "Backend" labels for non-software projects. */
+  stackLabels?: { frontend?: string; backend?: string };
 };
 
 const Highlight = ({ children }: { children: ReactNode }) => (
@@ -103,6 +113,7 @@ const projects: Project[] = [
       backend: [PROJECT_SKILLS.ai],
     },
     live: "https://vsense.site/zahori.html",
+    blog: "/blogs/zahori-ai-sed-2026/",
     content: (
       <div>
         <TypographyP className="font-mono text-2xl text-center">
@@ -154,6 +165,7 @@ const projects: Project[] = [
       ],
     },
     live: "https://owl-parking-production.up.railway.app/",
+    blog: "/blogs/owlparking-hackaton-mexico/",
     content: (
       <div>
         <TypographyP className="font-mono text-2xl text-center">
@@ -195,6 +207,7 @@ const projects: Project[] = [
       backend: [PROJECT_SKILLS.astro],
     },
     live: "https://lalocarrito.github.io/signal-lost/",
+    blog: "/blogs/signal-lost-nasa-space-apps/",
     content: (
       <div>
         <TypographyP className="font-mono text-2xl text-center">
@@ -334,93 +347,138 @@ const projects: Project[] = [
     ),
   },
   {
-    id: "calculadora-coordenadas",
-    category: "Aplicación de escritorio",
-    title: "Calculadora de Coordenadas",
-    src: `${BASE}/calculadora-coordenadas/landing.png`,
+    id: "estudio-wlan",
+    category: "Redes · Comunicación de Datos II",
+    title: "Estudio de sitio WLAN",
+    src: `${BASE}/estudio-wlan/cover.webp`,
     screenshots: [],
     skills: {
-      frontend: [PROJECT_SKILLS.java],
+      frontend: [PROJECT_SKILLS.inssider, PROJECT_SKILLS.wifiman],
       backend: [],
     },
+    stackLabels: { frontend: "Herramientas" },
     live: "#",
-    github: "https://github.com/Lalocarrito/calculadora-coordenadas",
+    blog: "/blogs/estudio-wlan/",
     content: (
       <div>
         <TypographyP className="font-mono text-2xl text-center">
-          Conversión y distancias de puntos en 2D y 3D.
+          Cómo se comporta el Wi-Fi de una casa real: 2.4 GHz contra 5 GHz,
+          piso por piso.
+        </TypographyP>
+        <div className="flex flex-wrap justify-center gap-2 my-4">
+          <Highlight>Mapas de calor con LiDAR</Highlight>
+          <Highlight>Equipo de 4</Highlight>
+        </div>
+        <TypographyP className="font-mono">
+          Con inSSIDer analizamos más de 15 redes vecinas: canales, solapamiento
+          y seguridad (ninguna usaba WPA3 y las de modo mixto aún permiten
+          TKIP). Medimos la señal de ambas bandas a 1, 2, 5 y 10 metros del
+          módem.
         </TypographyP>
         <TypographyP className="font-mono">
-          Aplicación Java (Swing / JOptionPane) para convertir puntos entre
-          sistemas de coordenadas (cartesiano, polar, cilíndrico y esférico) y
-          calcular distancias en 2D y 3D, con validación de entradas.
+          Con WiFiman y el LiDAR de un celular levantamos el plano de la casa y
+          generamos un mapa de calor por piso. La banda de 5 GHz llega a -21 dBm
+          junto al módem, pero cae a -82 dBm en planta baja por la losa de
+          concreto; la de 2.4 GHz se mantiene en -66 dBm y cubre toda la casa.
         </TypographyP>
         <SlideShow
           images={[
-            `${BASE}/calculadora-coordenadas/landing.png`,
-            `${BASE}/calculadora-coordenadas/menu-conversion.png`,
-            `${BASE}/calculadora-coordenadas/entrada.png`,
-            `${BASE}/calculadora-coordenadas/resultado.png`,
+            `${BASE}/estudio-wlan/cover.webp`,
+            `${BASE}/estudio-wlan/planta-alta.webp`,
+            `${BASE}/estudio-wlan/planta-baja.webp`,
+            `${BASE}/estudio-wlan/canales.webp`,
           ]}
         />
       </div>
     ),
   },
   {
-    id: "sistema-votacion-unison",
-    category: "Aplicación web",
-    title: "Sistema de Votación",
-    src: `${BASE}/sistema-votacion-unison/landing.png`,
+    id: "conectividad",
+    category: "Análisis de datos · Estadística",
+    title: "Conectividad estudiantil",
+    src: `${BASE}/conectividad/cover.webp`,
     screenshots: [],
     skills: {
-      frontend: [PROJECT_SKILLS.js],
-      backend: [PROJECT_SKILLS.php, PROJECT_SKILLS.mysql],
+      frontend: [PROJECT_SKILLS.python, PROJECT_SKILLS.pandas, PROJECT_SKILLS.excel],
+      backend: [PROJECT_SKILLS.forms],
     },
+    stackLabels: { frontend: "Análisis", backend: "Recolección" },
     live: "#",
-    github: "https://github.com/Lalocarrito/sistema-votacion-unison",
+    blog: "/blogs/conectividad/",
     content: (
       <div>
         <TypographyP className="font-mono text-2xl text-center">
-          Votación en línea (simulación) para la rectoría de la UNISON.
+          ¿Recibes la velocidad que pagas? Encuesta a 184 estudiantes de la
+          UNISON.
+        </TypographyP>
+        <div className="flex flex-wrap justify-center gap-2 my-4">
+          <Highlight>n = 184</Highlight>
+          <Highlight>Pruebas de hipótesis y regresión</Highlight>
+        </div>
+        <TypographyP className="font-mono">
+          Diseñamos una encuesta de 16 reactivos para alumnos de Ciencias de la
+          Computación, con muestreo aleatorio simple y 95% de confianza. La
+          limpieza y el análisis los hicimos en Python con Pandas, NumPy, SciPy,
+          Matplotlib y Seaborn.
         </TypographyP>
         <TypographyP className="font-mono">
-          PHP + MySQL con Bootstrap y Chart.js. Emisión de votos con validación
-          de expediente (un voto por alumno), mensajes en modal y resultados en
-          una gráfica de dona que se actualiza sola.
+          El costo explica cerca de la mitad de la velocidad real (r = 0.71,
+          R² = 0.50); quienes usan Ethernet reportan significativamente menos
+          fallas que en Wi-Fi 2.4 GHz, y la cantidad de dispositivos casi no
+          influye. Lo que más baja la satisfacción es cuánto tarda el proveedor
+          en resolver una falla (r = -0.49).
         </TypographyP>
         <SlideShow
           images={[
-            `${BASE}/sistema-votacion-unison/landing.png`,
-            `${BASE}/sistema-votacion-unison/seleccion.png`,
-            `${BASE}/sistema-votacion-unison/mensaje.png`,
-            `${BASE}/sistema-votacion-unison/resultados.png`,
+            `${BASE}/conectividad/cover.webp`,
+            `${BASE}/conectividad/correlaciones.webp`,
+            `${BASE}/conectividad/prueba-ethernet-wifi.webp`,
           ]}
         />
       </div>
     ),
   },
   {
-    id: "taskmaster",
-    category: "Aplicación web",
-    title: "TaskMaster",
-    src: `${BASE}/taskmaster/landing.png`,
+    id: "capguess",
+    category: "Diseño UI/UX · Figma",
+    title: "CapGuess",
+    src: `${BASE}/capguess/cover.webp`,
     screenshots: [],
     skills: {
-      frontend: [PROJECT_SKILLS.js],
-      backend: [PROJECT_SKILLS.python, PROJECT_SKILLS.flask],
+      frontend: [PROJECT_SKILLS.figma],
+      backend: [],
     },
-    live: "#",
-    github: "https://github.com/Lalocarrito/taskmaster",
+    stackLabels: { frontend: "Diseño" },
+    live: "https://www.figma.com/proto/Qy5lF8vuz8sZK9Gf41nLCY/CapGuess---Portafolio?node-id=3-389",
+    blog: "/blogs/capguess/",
     content: (
       <div>
         <TypographyP className="font-mono text-2xl text-center">
-          Gestor de proyectos y tareas con API REST.
+          Un juego para que niños de 10 a 12 años aprendan capitales y estados
+          jugando.
+        </TypographyP>
+        <div className="flex flex-wrap justify-center gap-2 my-4">
+          <Highlight>Prototipo interactivo</Highlight>
+          <Highlight>25 pantallas</Highlight>
+        </div>
+        <TypographyP className="font-mono">
+          Diseñé el flujo completo en Figma: perfil de explorador, elección de
+          país y dificultad, preguntas de opción múltiple con vidas y pistas,
+          datos curiosos al acertar, un modo de adivinar con letras, progreso
+          con mapa y logros.
         </TypographyP>
         <TypographyP className="font-mono">
-          Flask + SQLite con frontend en HTML/CSS/JS. CRUD completo de proyectos
-          y tareas con estados (Pendiente, En progreso, Completada) y relación
-          1:N con llave foránea.
+          Botones grandes, colores vivos y componentes reutilizables pensados
+          para niños. El prototipo se puede recorrer como si fuera la app real.
         </TypographyP>
+        <SlideShow
+          images={[
+            `${BASE}/capguess/cover.webp`,
+            `${BASE}/capguess/perfil-pais-dificultad.webp`,
+            `${BASE}/capguess/vidas-y-pistas.webp`,
+            `${BASE}/capguess/letras-progreso-logros.webp`,
+          ]}
+        />
       </div>
     ),
   },

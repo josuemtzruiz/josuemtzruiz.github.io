@@ -1,31 +1,53 @@
 ---
-title: "Análisis de calidad de conectividad y hábitos digitales"
-summary: "Estudio estadístico sobre la calidad de internet de 184 estudiantes: velocidad real vs. contratada, costos y satisfacción."
-image: "/assets/blog/conectividad.svg"
+title: "¿Recibes la velocidad que pagas? Conectividad de 184 estudiantes"
+summary: "Estudio estadístico sobre el internet de los alumnos de Ciencias de la Computación de la UNISON: velocidad real contra contratada, costo, fallas y satisfacción."
+image: "/assets/projects-screenshots/conectividad/cover.webp"
 author: "Josué Martínez"
 category: "Escuela"
 order: 6
 ---
 
-Proyecto final de **Análisis de Datos I** (4to semestre). Evaluamos la conectividad doméstica de **184 estudiantes** de Ciencias de la Computación de la UNISON (campus Hermosillo) para medir la diferencia entre la velocidad **prometida** por los proveedores y el **rendimiento real**.
+Proyecto final de **Análisis de Datos I** (4.º semestre, abril de 2026), en equipo de cinco. Queríamos saber si el internet que contratan los estudiantes de **Ciencias de la Computación de la UNISON** les alcanza para la escuela, y qué influye de verdad en que funcione bien.
 
 ## Metodología
 
-Diseñamos una **encuesta de 16 preguntas** en Microsoft Forms (distribuida por QR y WhatsApp, pidiendo el expediente para evitar respuestas duplicadas) para recolectar variables cuantitativas (velocidades, costo) y cualitativas (tipo de conexión, satisfacción en escala Likert). Con un nivel de confianza del 95%, la muestra mínima era de 174 personas; logramos 184.
+- **Población:** 315 alumnos inscritos. Con 95% de confianza y 5% de margen de error, la muestra mínima era de **174**; logramos **184** respuestas válidas.
+- **Muestreo:** aleatorio simple, para que todos tuvieran la misma probabilidad de participar.
+- **Instrumento:** encuesta de **16 reactivos** en Microsoft Forms, dividida en datos técnicos (proveedor, tecnología, medio de conexión), rendimiento (velocidades y costo) y hábitos (fallas, horas de uso, satisfacción).
+- **Validez:** al final se pedía el expediente para descartar respuestas duplicadas, y se rifó un mes de Xbox Game Pass entre los participantes.
 
 ## Herramientas
 
-Usé **Excel** para ordenar y filtrar los datos, y **Python** (Pandas, NumPy, Matplotlib, Seaborn y SciPy) para el análisis: medidas de tendencia central y dispersión, histogramas, ojivas, diagramas de caja, pruebas de hipótesis Z y modelos de regresión lineal.
+Ordenamos los datos en **Excel** y los analizamos en **Python** con Pandas, NumPy, SciPy, Matplotlib y Seaborn: medidas de tendencia central y dispersión, tablas de frecuencias, histogramas, ojivas, diagramas de caja, pruebas de hipótesis Z y regresión lineal.
 
-## Resultados
+## Velocidad contratada contra real
 
-- La velocidad real de bajada (~280 Mbps) es menor a la contratada (~303 Mbps), pero la diferencia **no resultó estadísticamente significativa** (p = 0.088) por la alta variabilidad del servicio.
-- Las conexiones por **cable Ethernet** son más estables que Wi-Fi 2.4 GHz (p = 0.0078).
-- Los paquetes de más de **$655 MXN** reportan menos interrupciones (95% de confianza).
-- La **correlación costo-velocidad** fue positiva y fuerte (r = 0.7090): el costo explica ~50% de la variabilidad en la velocidad real.
-- La cantidad de dispositivos conectados tuvo una relación prácticamente nula con las fallas (r = -0.1618).
-- La **satisfacción promedio** fue de **3.92 / 5**.
+En promedio, los estudiantes contratan **303 Mbps** y reciben **280 Mbps**. La desviación estándar es enorme (≈200 Mbps en ambos casos): hay desde paquetes de 20 hasta de 1000 Mbps.
+
+![Distribución de la velocidad de bajada contratada y real (Mbps)](/assets/projects-screenshots/conectividad/contratada-vs-real.webp)
+
+Con una prueba Z de cola inferior contrastamos si la velocidad real es menor a 300 Mbps. El estadístico (Z = -1.35) no llegó a la zona de rechazo, así que la diferencia **no es estadísticamente significativa**: la variabilidad del servicio es más grande que el hueco entre lo prometido y lo recibido.
+
+## Ethernet, costo y fallas
+
+![Prueba de hipótesis: quienes usan Ethernet tienen menos fallas que en Wi-Fi 2.4 GHz (Z = -2.42)](/assets/projects-screenshots/conectividad/prueba-ethernet-wifi.webp)
+
+- Los usuarios con **cable Ethernet** reportan significativamente menos fallas al mes que los de **Wi-Fi 2.4 GHz** (Z = -2.42, α = 0.05).
+- Los paquetes de **costo alto** también tienen menos fallas que los baratos (Z = -2.99).
+- La **cantidad de dispositivos** casi no se relaciona con las fallas (r = -0.16).
+
+## Lo que dice el mapa de correlaciones
+
+![Mapa de calor de correlaciones entre todas las variables cuantitativas](/assets/projects-screenshots/conectividad/correlaciones.webp)
+
+- El **costo mensual** se correlaciona fuerte con la velocidad real (r = 0.71) y explica cerca de la **mitad** de su variación (R² = 0.50). La otra mitad depende de la infraestructura del proveedor y de la saturación de la zona.
+- El **tiempo que tarda el proveedor en resolver una falla** es lo que más baja la satisfacción (r = -0.49).
+- La satisfacción promedio fue de **3.92 de 5**.
 
 ## Conclusión
 
-El estudio confirma que una buena conexión depende más de **cómo y con qué te conectas** (medio de conexión y plan contratado) que de cuántos dispositivos uses; y que buena parte del rendimiento real queda fuera del control del usuario, en la infraestructura del proveedor.
+Una buena conexión para estudiar depende más de **cómo te conectas** (cable o Wi-Fi) y del plan que pagas que de cuántos dispositivos hay en casa. Aun así, buena parte del rendimiento está fuera del control del usuario.
+
+## Lo que me llevé
+
+Recorrimos un análisis de datos completo: diseñar el instrumento, calcular la muestra, limpiar respuestas con valores atípicos (fallas que tardaron 72 horas, velocidades reales mayores a las contratadas) y llegar a conclusiones que se sostienen con pruebas formales, no con intuición.

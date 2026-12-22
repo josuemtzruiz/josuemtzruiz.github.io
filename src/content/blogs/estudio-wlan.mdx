@@ -1,30 +1,48 @@
 ---
-title: "Estudio de sitio WLAN y análisis de cobertura"
-summary: "Análisis de la calidad y cobertura de una red WLAN doméstica, con mapeo de cobertura y detección de redes."
-image: "/assets/blog/estudio-wlan.svg"
+title: "Estudio de sitio WLAN: 2.4 GHz contra 5 GHz en una casa real"
+summary: "Medimos redes vecinas, canales y seguridad, y levantamos mapas de calor con LiDAR para ver hasta dónde llega cada banda, piso por piso."
+image: "/assets/projects-screenshots/estudio-wlan/cover.webp"
 author: "Josué Martínez"
 category: "Escuela"
 order: 7
 ---
 
-En 4to semestre hicimos un estudio de sitio de una red **WLAN doméstica**: analizamos su calidad, mapeamos la cobertura y detectamos las redes disponibles en la zona. Fue un proyecto que me acercó al mundo de las redes desde un enfoque muy práctico.
+Proyecto final de **Comunicación de Datos II** (4.º semestre, mayo de 2026), en equipo de cuatro. La pregunta era sencilla: ¿qué tan bien funciona el Wi-Fi de una casa de dos pisos y por qué? Para responderla comparamos las dos bandas del mismo módem, **2.4 GHz y 5 GHz**, con mediciones reales y mapas de calor.
 
-## ¿Qué se pedía?
+## Redes vecinas, canales y seguridad
 
-Evaluar una red inalámbrica real: medir su calidad, entender hasta dónde llega la señal y qué otras redes compiten en el mismo espacio.
+Con **inSSIDer** en una laptop detectamos más de **15 redes** alrededor, casi todas de dos proveedores (Megacable y Telmex), además de tres redes ocultas. Ocultar el SSID es seguridad por oscuridad: la red sigue apareciendo en el tráfico de gestión.
 
-## ¿Cómo se diseñó la solución?
+En 2.4 GHz el espectro está saturado. Los únicos canales que no se solapan en Norteamérica son el 1, el 6 y el 11, pero varias redes vecinas usaban canales intermedios y generaban interferencia de canal adyacente. Nuestra red, en el canal 1, quedaba en la orilla menos congestionada. En 5 GHz, en cambio, solo aparecían dos redes y ningún solapamiento.
 
-Elegimos herramientas de análisis WiFi accesibles (incluso desde el celular) que permiten medir la intensidad de señal y generar **mapas de calor**. Definimos puntos de medición dentro de la casa para cubrir todas las habitaciones.
+![Canales de 2.4 GHz: cada curva es una red de ≈22 MHz; se solapan en la zona central](/assets/projects-screenshots/estudio-wlan/canales.webp)
 
-## ¿Cómo se implementó?
+En seguridad, todas las redes usaban cifrado, pero **ninguna usaba WPA3**. Las de Megacable trabajaban en modo mixto WPA/WPA2, que mantiene compatibilidad con equipos viejos a costa de seguir permitiendo TKIP, un protocolo considerado inseguro.
 
-Recorrimos cada zona tomando muestras de la señal, registramos los resultados y construimos los mapas de cobertura. Además, escaneamos las redes vecinas para revisar canales e interferencia.
+## La señal según la distancia
 
-## Resultado
+Medimos ambas bandas a 1, 2, 5 y 10 metros del módem:
 
-Encontramos zonas de cobertura débil y entendimos mejor cómo influye la ubicación del router. Aprendí a **diagnosticar y descartar problemas de red**; de hecho, después de esto pude resolver problemas reales de conectividad de algunos familiares.
+- **Menos de 1 m:** 5 GHz gana (-21 dBm contra -30 dBm).
+- **5 m, con una pared:** 2.4 GHz baja a -59 dBm y 5 GHz a -66 dBm.
+- **10 m, en planta baja:** 2.4 GHz sigue en -66 dBm, pero 5 GHz cae a **-82 dBm**.
+
+La diferencia entre bandas pasa de 7 a 16 dBm cuando entra la **losa de concreto** del entrepiso: atenúa mucho más a 5 GHz que las paredes interiores. También probamos si el microondas (2450 MHz) afectaba la red en el canal 1 (2412 MHz) y luego en el 11; en ninguno de los dos casos notamos cambios.
+
+## Mapas de calor con LiDAR
+
+Con **WiFiman** de Ubiquiti y un celular con sensor **LiDAR** escaneamos la casa en realidad aumentada (paredes, puertas, muebles) y caminamos cada piso midiendo la señal.
+
+![Planta alta: 5 GHz es muy fuerte junto al módem y se debilita en los cuartos vecinos; 2.4 GHz cubre casi todo en verde](/assets/projects-screenshots/estudio-wlan/planta-alta.webp)
+
+![Planta baja: 5 GHz queda en rojo (-70 a -80 dBm) casi en toda la superficie; 2.4 GHz se mantiene en amarillo y naranja](/assets/projects-screenshots/estudio-wlan/planta-baja.webp)
+
+En planta baja, la banda de 5 GHz es prácticamente inutilizable para algo que necesite estabilidad: solo se salva una zona central donde hay una abertura hacia el piso de arriba. La de 2.4 GHz, gracias a su mayor longitud de onda, atraviesa mejor los muros y mantiene conectados los dispositivos de uso diario.
+
+## Conclusión
+
+La teoría se cumple, pero la casa manda: **5 GHz** da más velocidad cerca del módem (hasta 1300 Mbps teóricos contra 144 Mbps de 2.4 GHz en este equipo), y **2.4 GHz** es la que realmente cubre toda la casa. La ubicación del módem y los materiales de construcción pesan más que la banda elegida.
 
 ## Lo que me llevé
 
-El análisis de redes resultó más útil de lo que esperaba. Desde entonces hago pequeños mapas de calor de las zonas que me interesan para comparar y detectar posibles problemas.
+Aprendí a diagnosticar una red con datos en lugar de suposiciones: revisar canales, seguridad e intensidad antes de culpar al proveedor. Después del proyecto pude resolver problemas reales de conexión de algunos familiares.

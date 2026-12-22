@@ -1,34 +1,42 @@
 ---
-title: "CapGuess — Juego educativo de geografía (Figma)"
-summary: "Interfaz de un juego educativo para niños de 10 a 12 años que aprenden ciudades, estados, capitales y países."
-image: "/assets/blog/capguess.svg"
+title: "CapGuess: un juego de geografía diseñado en Figma"
+summary: "Interfaz de un juego para que niños de 10 a 12 años aprendan capitales, estados y países jugando, con vidas, pistas, datos curiosos y logros."
+image: "/assets/projects-screenshots/capguess/cover.webp"
 author: "Josué Martínez"
 category: "Escuela"
 order: 5
 ---
 
-CapGuess es la interfaz de un **juego educativo** pensado para niños de 10 a 12 años que quieren aprender el nombre de distintas **ciudades, estados, capitales y países**. Fue diseñado en **Figma** y permite interactuar con el prototipo.
+CapGuess es la interfaz de un **juego educativo** para niños de 10 a 12 años que quieren aprender **capitales, estados y países**. Lo diseñé en **Figma** para la materia de Ingeniería en Sistemas de Información, con un prototipo interactivo que se recorre como si fuera la app real.
 
-## ¿Qué se pedía?
+## El reto
 
-Diseñar la interfaz de un juego educativo: clara para niños, con navegación sencilla y una identidad visual atractiva.
+Diseñar algo que un niño entienda sin instrucciones: navegación sencilla, botones grandes, colores vivos y recompensas que den ganas de seguir jugando.
 
-## ¿Cómo se diseñó la solución?
+## El flujo
 
-Apliqué principios de **UI/UX**: jerarquía visual, colores vivos, tipografía legible y una distribución de botones pensada para que un niño no se pierda. Definí las pantallas principales y el flujo de navegación.
+El juego empieza con un **perfil de explorador**: el niño elige un avatar y escribe su apodo. Desde ahí elige el país que quiere explorar (México, Estados Unidos, Brasil, Argentina, Canadá) y la **dificultad**.
 
-## ¿Cómo se implementó?
+![Perfil de explorador, elección de país y dificultad](/assets/projects-screenshots/capguess/perfil-pais-dificultad.webp)
 
-Construí todo en **Figma**, con componentes reutilizables, y dejé el prototipo **interactivo** para poder recorrer el flujo como si fuera la app real.
+Cada pregunta es de **opción múltiple** con un sistema de **vidas**. Si se equivoca, pierde un corazón y recibe una **pista** ("¡Se llaman igual! El estado y la ciudad comparten el nombre"). Al acertar gana monedas y aprende un **dato curioso**, como que el nombre de Oaxaca viene del náhuatl *Huāxyacac*.
+
+![Vidas, pistas y respuesta correcta con dato curioso](/assets/projects-screenshots/capguess/vidas-y-pistas.webp)
+
+También diseñé un modo de **adivinar con letras** a partir de la bandera o el escudo, una pantalla de **progreso** con el mapa del país que se va pintando de verde y una sección de **logros** (primer estado, cinco capitales, sin errores, veloz).
+
+![Modo de letras, progreso con mapa y logros](/assets/projects-screenshots/capguess/letras-progreso-logros.webp)
 
 ## Prototipo interactivo
 
 <FigmaEmbed src="https://www.figma.com/proto/Qy5lF8vuz8sZK9Gf41nLCY/CapGuess---Portafolio?node-id=3-389" title="CapGuess — Prototipo en Figma" />
 
-## Resultado
+## Decisiones de diseño
 
-Fue una de las interfaces más completas que hice en la materia de ISI, porque integró todo lo aprendido: distribución de elementos, color, acciones y navegación.
+- **Componentes reutilizables** para tarjetas de pregunta, botones de respuesta y barra de navegación.
+- **Color con significado:** verde para acierto, rojo para error, naranja para acciones principales.
+- **Recompensas constantes** (monedas, estrellas, logros) para mantener la motivación sin castigar demasiado los errores.
 
 ## Lo que me llevé
 
-Figma es una herramienta clave para el Frontend: permite visualizar ideas y hacer borradores antes de programar. Esta experiencia me dio una base sólida de **diseño de interfaces**.
+Fue la interfaz más completa que hice en la materia: integró jerarquía visual, color, estados y navegación. Figma permite visualizar ideas y probar el flujo antes de escribir una línea de código, y eso me dio una base sólida de diseño de interfaces.
