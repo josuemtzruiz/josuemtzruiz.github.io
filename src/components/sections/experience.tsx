@@ -106,7 +106,7 @@ const ExperienceCard = ({
                     alt={skill.label}
                     className={cn(
                       "w-3.5 h-3.5 object-contain opacity-80",
-                      (skillName === "github" || skillName === "vercel") && "dark:invert"
+                      ["github", "vercel", "unity", "proteus"].includes(skillName) && "dark:invert"
                     )}
                   />
                   {skill.label}

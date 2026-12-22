@@ -69,7 +69,7 @@ const SkillsSection = () => {
               loading="lazy"
               className={cn(
                 "relative size-9 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-110 md:size-11",
-                (skill.name === "github" || skill.name === "vercel") && "dark:invert"
+                ["github", "vercel", "unity", "proteus"].includes(skill.name) && "dark:invert"
               )}
             />
             <span className="relative text-center text-xs font-medium text-foreground/80 transition-colors group-hover:text-foreground md:text-sm">
