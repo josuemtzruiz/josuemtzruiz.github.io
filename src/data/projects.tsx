@@ -61,6 +61,14 @@ const PROJECT_SKILLS = {
   php: text("PHP"),
   mysql: text("MySQL"),
   flask: text("Flask"),
+  csharp: brand("C#", "csharp-white.svg"),
+  dotnet: text(".NET"),
+  signalr: text("SignalR"),
+  unity: text("Unity"),
+  astro: text("Astro"),
+  proteus: text("Proteus"),
+  lorawan: text("LoRa"),
+  ai: brand("Claude", "anthropic-mono.svg"),
 };
 
 const BASE = "/assets/projects-screenshots";
@@ -77,7 +85,148 @@ export type Project = {
   live: string;
 };
 
+const Highlight = ({ children }: { children: ReactNode }) => (
+  <span className="inline-block rounded-full border border-border bg-secondary/40 px-3 py-1 text-xs font-medium not-italic">
+    {children}
+  </span>
+);
+
 const projects: Project[] = [
+  {
+    id: "zahori",
+    category: "Hardware + IA · 2.º lugar AI-SED 2026",
+    title: "Zahorí — VSense",
+    src: `${BASE}/zahori/zahori-placa.webp`,
+    screenshots: [],
+    skills: {
+      frontend: [PROJECT_SKILLS.proteus, PROJECT_SKILLS.lorawan],
+      backend: [PROJECT_SKILLS.ai],
+    },
+    live: "https://vsense.site/zahori.html",
+    content: (
+      <div>
+        <TypographyP className="font-mono text-2xl text-center">
+          Detector de fugas de agua para la red de Hermosillo.
+        </TypographyP>
+        <div className="flex flex-wrap justify-center gap-2 my-4">
+          <Highlight>🥈 2.º lugar AI-SED 2026</Highlight>
+          <Highlight>1.º de 31 en evaluación</Highlight>
+          <Highlight>PCB de 4 capas · 81 piezas</Highlight>
+        </div>
+        <TypographyP className="font-mono">
+          Nodo autónomo con batería que se instala en las cajas de válvulas:
+          mide la presión cada 15 minutos, la compara con lo normal de ese
+          punto a esa hora y, si la caída se sostiene, avisa por LoRaWAN. Un
+          modelo central separa fugas de consumo normal y cortes, y señala los
+          tramos de tubería más probables.
+        </TypographyP>
+        <TypographyP className="font-mono">
+          Diseñamos la placa en Proteus (RP2354A, sensor de presión industrial
+          y módem Wio-E5) y creamos un puente MCP para que Claude haga el
+          layout del PCB: reconstruyó la placa desde cero con 0 errores DRC y
+          28 de 28 pruebas previas a producción. La detección se validó con
+          10,000 escenarios simulados en la supercomputadora de la UNISON.
+        </TypographyP>
+        <SlideShow
+          images={[
+            `${BASE}/zahori/zahori-placa.webp`,
+            `${BASE}/zahori/zahori-3d.webp`,
+            `${BASE}/zahori/zahori-pcb-2d.webp`,
+            `${BASE}/zahori/zahori-esquematico.webp`,
+          ]}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "owlparking",
+    category: "Aplicación web · Top 100 Hackatón México",
+    title: "OwlParking",
+    src: `${BASE}/owlparking/mockup.png`,
+    screenshots: [],
+    skills: {
+      frontend: [PROJECT_SKILLS.js, PROJECT_SKILLS.csharp],
+      backend: [
+        PROJECT_SKILLS.dotnet,
+        PROJECT_SKILLS.signalr,
+        PROJECT_SKILLS.postgres,
+        PROJECT_SKILLS.docker,
+      ],
+    },
+    live: "https://owl-parking-production.up.railway.app/",
+    content: (
+      <div>
+        <TypographyP className="font-mono text-2xl text-center">
+          Paga el parquímetro con CoDi: sin monedas, sin app y sin registro.
+        </TypographyP>
+        <div className="flex flex-wrap justify-center gap-2 my-4">
+          <Highlight>Top 100 de 633 equipos</Highlight>
+          <Highlight>Hackatón México 2026</Highlight>
+        </div>
+        <TypographyP className="font-mono">
+          El conductor escanea el QR de la calcomanía del parquímetro, captura
+          su placa y recibe un cobro CoDi en la app de su banco. Al aceptarlo,
+          su tiempo empieza a correr; el inspector lo verifica por placa y el
+          organismo ve pagos, ingresos y ocupación en vivo en un mapa.
+        </TypographyP>
+        <TypographyP className="font-mono">
+          ASP.NET Core 10 (Razor Pages + minimal API), SignalR, EF Core y
+          PostgreSQL, desplegado con Docker en Railway. Integra la API de pey
+          (push CoDi, QR y link de pago) con webhooks firmados, idempotentes y
+          conciliación automática, y pruebas con xUnit.
+        </TypographyP>
+        <SlideShow
+          images={[
+            `${BASE}/owlparking/mockup.png`,
+            `${BASE}/owlparking/mockup-verde.png`,
+          ]}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "signal-lost",
+    category: "Videojuego · NASA Space Apps 2026",
+    title: "Signal Lost",
+    src: `${BASE}/signal-lost/landing.png`,
+    screenshots: [],
+    skills: {
+      frontend: [PROJECT_SKILLS.unity, PROJECT_SKILLS.csharp],
+      backend: [PROJECT_SKILLS.astro],
+    },
+    live: "https://lalocarrito.github.io/signal-lost/",
+    content: (
+      <div>
+        <TypographyP className="font-mono text-2xl text-center">
+          Juego educativo espacial para niños, hecho en un fin de semana.
+        </TypographyP>
+        <div className="flex flex-wrap justify-center gap-2 my-4">
+          <Highlight>NASA Space Apps Challenge 2026</Highlight>
+          <Highlight>Phoenix, Arizona</Highlight>
+        </div>
+        <TypographyP className="font-mono">
+          Reto Junior Astronaut Mission Trainer. Los robots en la Luna y Marte
+          dejaron de responder: el jugador planea energía, aire y comida, los
+          repara paso a paso y espera mensajes de la Tierra con el retraso
+          real. Usa datos de NASA DONKI (tormentas solares) y del detector RAD
+          del rover Curiosity.
+        </TypographyP>
+        <TypographyP className="font-mono">
+          Con el equipo 2ISI lo desarrollamos en el Arizona Science Center. Me
+          encargué de los sistemas centrales, la Misión A, el build WebGL, los
+          diálogos y el control de versiones en Unity.
+        </TypographyP>
+        <SlideShow
+          images={[
+            `${BASE}/signal-lost/landing.png`,
+            `${BASE}/signal-lost/asc-final-demo.jpg`,
+            `${BASE}/signal-lost/asc-team-table.jpg`,
+            `${BASE}/signal-lost/asc-sharing.jpg`,
+          ]}
+        />
+      </div>
+    ),
+  },
   {
     id: "lasirenahmo",
     category: "Aplicación web",
