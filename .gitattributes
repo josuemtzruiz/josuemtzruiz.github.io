@@ -1,0 +1,11 @@
+# Never convert line endings in binary assets
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.mp3 binary
+*.spline binary
+*.woff2 binary
