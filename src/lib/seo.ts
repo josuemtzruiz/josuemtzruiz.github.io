@@ -88,7 +88,7 @@ const person = {
   name: config.fullName,
   givenName: "Josué Ignacio",
   familyName: "Martínez Ruiz",
-  alternateName: ["Josué Martínez", "Josué Martínez Ruiz", "Lalocarrito"],
+  alternateName: ["Josué Martínez", "Josué Martínez Ruiz"],
   url: absoluteUrl("/"),
   description: config.description.short,
   jobTitle: "Desarrollador Full Stack",

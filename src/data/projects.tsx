@@ -217,7 +217,7 @@ const projects: Project[] = [
       frontend: [PROJECT_SKILLS.unity, PROJECT_SKILLS.csharp],
       backend: [PROJECT_SKILLS.astro],
     },
-    live: "https://lalocarrito.github.io/signal-lost/",
+    live: "https://josuemtzruiz.github.io/signal-lost/",
     blog: "/blogs/signal-lost-nasa-space-apps/",
     content: (
       <div>
@@ -271,7 +271,7 @@ const projects: Project[] = [
       backend: [PROJECT_SKILLS.supabase, PROJECT_SKILLS.postgres],
     },
     live: "https://lasirenahmo.com",
-    github: "https://github.com/Lalocarrito/lasirenahmo",
+    github: "https://github.com/josuemtzruiz/lasirenahmo",
     content: (
       <div>
         <TypographyP className="font-mono text-2xl text-center">
@@ -306,7 +306,7 @@ const projects: Project[] = [
       backend: [PROJECT_SKILLS.postgres, PROJECT_SKILLS.docker],
     },
     live: "#",
-    github: "https://github.com/Lalocarrito/pollos-tech",
+    github: "https://github.com/josuemtzruiz/pollos-tech",
     content: (
       <div>
         <TypographyP className="font-mono text-2xl text-center">
@@ -340,7 +340,7 @@ const projects: Project[] = [
       backend: [],
     },
     live: "#",
-    github: "https://github.com/Lalocarrito/bin2dec",
+    github: "https://github.com/josuemtzruiz/bin2dec",
     content: (
       <div>
         <TypographyP className="font-mono text-2xl text-center">

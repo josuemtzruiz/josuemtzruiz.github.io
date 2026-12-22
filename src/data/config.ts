@@ -36,16 +36,16 @@ const config = {
   author: "Josué Martínez",
   fullName: "Josué Ignacio Martínez Ruiz",
   email: "josuemtzruiz@icloud.com",
-  site: "https://lalocarrito.github.io",
+  site: "https://josuemtzruiz.github.io",
 
   // for github stars button
-  githubUsername: "Lalocarrito",
-  githubRepo: "lalocarrito.github.io",
+  githubUsername: "josuemtzruiz",
+  githubRepo: "josuemtzruiz.github.io",
 
   ogImg: "/assets/seo/og-image.png",
   social: {
     linkedin: "https://www.linkedin.com/in/josuemtzruiz/",
-    github: "https://github.com/Lalocarrito",
+    github: "https://github.com/josuemtzruiz",
   },
 };
 export { config };
