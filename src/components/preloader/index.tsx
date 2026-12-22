@@ -41,17 +41,15 @@ export const usePreloader = () => {
 const LOADING_TIME = 2.5;
 function Preloader({ children, disabled = false }: PreloaderProps) {
   const pathname = usePathname();
-  // Skip the loading splash for the résumé route (and anywhere it's disabled).
-  const skip = disabled || pathname?.startsWith("/resume");
+  // Only the home page has the 3D scene this counter reports on.
+  const skip = disabled || pathname !== "/";
 
   const [isLoading, setIsLoading] = useState(!skip);
   const [loadingPercent, setLoadingPercent] = useState(skip ? 100 : 0);
   const loadingTween = useRef<gsap.core.Tween>(null);
 
-  // The splash exists only to mask the Spline 3D scene loading. On low-end /
-  // reduced-motion devices that scene is never loaded, so its onLoad (which
-  // normally dismisses the splash) never fires — bypass immediately instead of
-  // leaving the page stuck behind the loader.
+  // On low-end / reduced-motion devices the 3D scene is never loaded, so there
+  // is nothing to count.
   const { disable3D, ready: perfReady } = usePerfProfile();
 
   const bypassLoading = () => {
@@ -72,7 +70,8 @@ function Preloader({ children, disabled = false }: PreloaderProps) {
       duration: LOADING_TIME,
       ease: "slow(0.7,0.7,false)",
       onUpdate: () => {
-        setLoadingPercent(loadingPercentRef.current.value);
+        // Steps of 5, as shown: no re-render on every frame.
+        setLoadingPercent(Math.floor(loadingPercentRef.current.value / 5) * 5);
       },
       onComplete: () => {
         setIsLoading(false);

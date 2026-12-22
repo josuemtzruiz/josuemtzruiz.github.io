@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { footer } from "./config";
 import { Button } from "../ui/button";
 import SocialMediaButtons from "../social/social-media-icons";
@@ -13,6 +14,8 @@ function CopyrightYear() {
 }
 
 function Footer() {
+  // From the home page, other pages open in a new tab so visitors keep it.
+  const isHome = usePathname() === "/";
   return (
     <footer className="flex w-full shrink-0 flex-col items-center gap-2 border-t border-border px-4 py-6 sm:flex-row md:px-6 sm:justify-between">
       <p className="relative z-10 text-xs text-gray-500 dark:text-gray-400">
@@ -38,9 +41,7 @@ function Footer() {
               className="text-xs underline-offset-4 hover:underline"
               href={href}
               key={`l_${index}`}
-              {...(href.endsWith(".pdf")
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
+              target={isHome ? "_blank" : undefined}
             >
               <Button variant={"link"}>{title}</Button>
             </Link>

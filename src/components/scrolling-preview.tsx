@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 
@@ -34,10 +34,13 @@ const ScrollingPreview = ({
 }) => {
   const { reducedMotion: reduceMotion } = usePerfProfile();
   const viewportRef = useRef<HTMLDivElement>(null);
+  // CSS backgrounds have no loading="lazy": fetch when the card gets close.
+  const near = useInView(viewportRef, { once: true, margin: "800px" });
   const [scrollPx, setScrollPx] = useState(0);
   const [bgReady, setBgReady] = useState(false);
 
   useEffect(() => {
+    if (!near) return;
     let cancelled = false;
     const img = new window.Image();
     const compute = () => {
@@ -57,7 +60,7 @@ const ScrollingPreview = ({
       cancelled = true;
       window.removeEventListener("resize", compute);
     };
-  }, [src]);
+  }, [src, near]);
 
   // Preload the wallpaper so a missing/404 file falls back to the gradient
   // instead of rendering a broken background.
@@ -120,7 +123,7 @@ const ScrollingPreview = ({
           style={{
             position: "absolute",
             inset: 0,
-            backgroundImage: `url("${src}")`,
+            backgroundImage: near ? `url("${src}")` : undefined,
             // Tall pages fill width and pan; normal images cover the frame.
             backgroundSize: scrolls ? "100% auto" : "cover",
             backgroundRepeat: "no-repeat",

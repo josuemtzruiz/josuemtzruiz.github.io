@@ -8,9 +8,11 @@ import { opacity, background } from "./anim";
 import Nav from "./nav";
 import { cn } from "@/lib/utils";
 import FunnyThemeToggle from "../theme/funny-theme-toggle";
-import { Button } from "../ui/button";
+import { Button, buttonVariants } from "../ui/button";
 import { config } from "@/data/config";
-import OnlineUsers from "../realtime/online-users";
+import dynamic from "next/dynamic";
+
+const OnlineUsers = dynamic(() => import("../realtime/online-users"), { ssr: false });
 
 interface HeaderProps {
   loader?: boolean;
@@ -23,7 +25,7 @@ const Header = ({ loader }: HeaderProps) => {
     <motion.header
       className={cn(
         styles.header,
-        "transition-colors delay-100 duration-500 ease-in z-[1000]"
+        "transition-colors delay-100 duration-500 ease-in"
       )}
       style={{
         background: isActive ? "hsl(var(--background) / .8)" : "transparent",
@@ -49,10 +51,8 @@ const Header = ({ loader }: HeaderProps) => {
       >
       </div> */}
       <div className={cn(styles.bar, "flex items-center justify-between")}>
-        <Link href="/" className="flex items-center justify-center">
-          <Button variant={"link"} className="text-md">
-            {config.author}
-          </Button>
+        <Link href="/" className={cn(buttonVariants({ variant: "link" }), "cursor-can-hover text-md normal-case")}>
+          {config.author}
         </Link>
 
         <FunnyThemeToggle className="w-6 h-6 mr-4 hidden md:flex" />
@@ -72,10 +72,10 @@ const Header = ({ loader }: HeaderProps) => {
               variants={opacity}
               animate={!isActive ? "open" : "closed"}
             >
-              Menu
+              Menú
             </motion.p>
             <motion.p variants={opacity} animate={isActive ? "open" : "closed"}>
-              Close
+              Cerrar
             </motion.p>
           </div>
           <div

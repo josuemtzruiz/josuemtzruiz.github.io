@@ -103,7 +103,10 @@ const ExperienceCard = ({
                 >
                   <img
                     src={skill.icon}
-                    alt={skill.label}
+                    alt=""
+                    loading="lazy"
+                    width={14}
+                    height={14}
                     className={cn(
                       "w-3.5 h-3.5 object-contain opacity-80",
                       ["github", "vercel", "unity", "proteus"].includes(skillName) && "dark:invert"

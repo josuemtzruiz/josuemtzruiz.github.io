@@ -32,9 +32,20 @@ export const useSounds = () => {
       }
     };
 
-    loadSound();
+    // Opening the audio device blocks the page for ~300 ms, and browsers keep it
+    // muted until the visitor interacts anyway, so wait for that.
+    const events = ["pointerdown", "keydown"] as const;
+    const removeListeners = () =>
+      events.forEach((name) => window.removeEventListener(name, start, true));
+    function start() {
+      removeListeners();
+      void loadSound();
+    }
+    if (navigator.userActivation?.hasBeenActive) start();
+    else events.forEach((name) => window.addEventListener(name, start, true));
 
     return () => {
+      removeListeners();
       audioContextRef.current?.close();
     };
   }, []);

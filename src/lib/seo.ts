@@ -100,7 +100,7 @@ const person = {
   },
   worksFor: [
     { "@type": "Organization", name: "VSense", url: "https://vsense.site/" },
-    { "@type": "Organization", name: "Sescolar", url: "https://sescolar.com/" },
+    { "@type": "Organization", name: "SEscolar", url: "https://sescolar.com/" },
   ],
   affiliation: {
     "@type": "CollegeOrUniversity",
@@ -126,7 +126,7 @@ const person = {
     "Unity",
     "Diseño de PCB",
   ],
-  knowsLanguage: ["es"],
+  knowsLanguage: ["es", "en"],
   sameAs: [config.social.linkedin, config.social.github],
 };
 

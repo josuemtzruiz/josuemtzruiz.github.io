@@ -224,19 +224,15 @@ export const EXPERIENCE: Experience[] = [
     startDate: "2022",
     endDate: "Actual",
     title: "Desarrollador Full Stack",
-    company: "Sescolar",
+    company: "SEscolar",
     url: "https://sescolar.com/",
     description: [
-      "Desarrollo full stack en una empresa de software de control escolar.",
-      "Abarco desde el código y el modelado de la base de datos hasta el despliegue y las pruebas.",
-      "Trabajo principalmente con C# y MySQL.",
+      "Desarrollo módulos completos de un sistema de control escolar para universidades, desde la base de datos y el código hasta el despliegue y las pruebas.",
+      "A cargo de la mayor parte del desarrollo de horarios automáticos, EnglishMAX (plataforma de inglés), bolsa de trabajo, educación continua y simuladores.",
+      "Conocimiento de la operación y el modelo de datos de las universidades tecnológicas: cuatrimestres, estadías, calificaciones y documentos oficiales.",
+      "Principales tecnologías: C# y MySQL, con consultas SQL complejas.",
     ],
-    skills: [
-      SkillNames.CSHARP,
-      SkillNames.MYSQL,
-      SkillNames.GIT,
-      SkillNames.GITHUB,
-    ],
+    skills: [SkillNames.CSHARP, SkillNames.MYSQL],
   },
   {
     id: 2,
@@ -259,26 +255,22 @@ export const EXPERIENCE: Experience[] = [
   },
 ];
 
-export type AchievementLink = {
-  label: string;
-  href: string;
-  kind: "certificate" | "live" | "code" | "post";
-};
-
 export type Achievement = {
   id: string;
   result: string;
-  highlight?: string;
   medal: "silver" | "top" | "participation";
   event: string;
-  eventUrl?: string;
+  eventUrl: string;
   date: string;
   place: string;
-  project: string;
+  /** Exactly three, shown side by side. */
+  facts: { value: string; label: string }[];
+  summary: string;
   image: string;
   imageAlt: string;
-  description: string[];
-  links: AchievementLink[];
+  /** Certificates and official results only: demos belong in the project. */
+  proofs: { label: string; href: string }[];
+  post: string;
 };
 
 const CERT = "/assets/certificados";
@@ -287,47 +279,49 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: "ai-sed-2026",
     result: "2.º lugar",
-    highlight: "$15,000 MXN",
     medal: "silver",
     event: "AI-SED 2026 · AI Smart Electronic Design",
     eventUrl: "https://www.sapiex.com.mx/es/challenges/ai-sed/2026/",
     date: "Nov 2026",
     place: "Hermosillo, Sonora",
-    project: "Zahorí",
+    facts: [
+      { value: "119", label: "equipos inscritos" },
+      { value: "1.º de 31", label: "con los jueces" },
+      { value: "$15,000", label: "MXN de premio" },
+    ],
+    summary:
+      "Con Zahorí, un detector de fugas de agua para Hermosillo. Somos cinco estudiantes de Sistemas, no de electrónica, y aun así diseñamos la placa completa: 4 capas y 81 componentes. De ahí nació VSense.",
     image: "/assets/logros/aised-2026-grupal-16x9.webp",
     imageAlt: "Equipo Chancitos en la premiación de AI-SED 2026",
-    description: [
-      "Reto de diseño de PCBs con inteligencia artificial de la Universidad de Sonora, con 119 equipos.",
-      "1.º de 31 en la evaluación de los jueces y 2.º lugar en la final.",
-      "Con el equipo Chancitos (hoy VSense) diseñamos Zahorí, un nodo LoRaWAN que detecta fugas de agua en Hermosillo.",
-    ],
-    links: [
-      { label: "Reconocimiento", href: `${CERT}/ai-sed-2026-segundo-lugar.pdf`, kind: "certificate" },
-      { label: "Zahorí", href: "https://vsense.site/zahori.html", kind: "live" },
-    ],
+    proofs: [{ label: "Reconocimiento", href: `${CERT}/ai-sed-2026-segundo-lugar.pdf` }],
+    post: "/blogs/zahori-ai-sed-2026",
   },
   {
     id: "hackaton-mexico-2026",
-    result: "Top 82",
-    highlight: "de 633 equipos",
+    result: "Top 82 de 633",
     medal: "top",
     event: "Hackatón México 2026",
     eventUrl: "https://hackatonmexico.com/",
     date: "Nov – Dic 2026",
-    place: "Ciudad de México (en línea)",
-    project: "OwlParking",
-    image: "/assets/projects-screenshots/owlparking/mockup.png",
-    imageAlt: "Pantalla principal de OwlParking",
-    description: [
-      "Hackatón nacional de un mes para crear experiencias de pago digital con CoDi y la API de pey.",
-      "OwlParking: pagar el parquímetro con CoDi, sin monedas, sin app y sin registro, con vistas para conductor, inspector y organismo.",
-      "Cobros reales en producción con webhooks firmados y actualización en vivo con SignalR.",
+    place: "Nacional, en línea",
+    facts: [
+      { value: "633", label: "equipos de todo México" },
+      { value: "13 %", label: "mejor clasificado" },
+      { value: "1 mes", label: "para construirlo" },
     ],
-    links: [
-      { label: "Reconocimiento", href: `${CERT}/hackaton-mexico-2026-top100.pdf`, kind: "certificate" },
-      { label: "Resultados", href: "https://hackatonmexico.com/ganadores", kind: "live" },
-      { label: "Demo", href: "https://owl-parking-production.up.railway.app/", kind: "live" },
+    summary:
+      "Con OwlParking, que vuelve digital un parquímetro de monedas con solo pegarle una calcomanía. Lo entregamos funcionando: cobros reales con CoDi, vista para el inspector y panel en vivo para el organismo.",
+    image: "/assets/logros/owlparking-top-82.webp",
+    imageAlt: "Calcomanía de OwlParking en un parquímetro con el resultado, Top 82 de 633, junto a la pantalla de pago",
+    proofs: [
+      { label: "Reconocimiento", href: `${CERT}/hackaton-mexico-2026-top100.pdf` },
+      { label: "Resultados", href: "https://hackatonmexico.com/ganadores" },
+      {
+        label: "En el concurso",
+        href: "https://pey.build/evento/hackaton-mexico-2026/proyecto/01M9S3W620H6K1EV4M86KBHXA5",
+      },
     ],
+    post: "/blogs/owlparking-hackaton-mexico",
   },
   {
     id: "nasa-space-apps-2026",
@@ -337,18 +331,17 @@ export const ACHIEVEMENTS: Achievement[] = [
     eventUrl: "https://www.spaceappschallenge.org/2026/find-a-team/2isi/",
     date: "Nov 2026",
     place: "Phoenix, Arizona",
-    project: "Signal Lost",
+    facts: [
+      { value: "2 días", label: "de desarrollo" },
+      { value: "6", label: "integrantes" },
+      { value: "En sede", label: "Arizona Science Center" },
+    ],
+    summary:
+      "Con Signal Lost, un juego donde los niños reparan robots en la Luna y Marte con datos reales de la NASA. Programé los sistemas centrales y la Misión A, y lo mostramos en el museo de ciencias.",
     image: "/assets/projects-screenshots/signal-lost/asc-final-demo.jpg",
     imageAlt: "Equipo 2ISI con Signal Lost en el Arizona Science Center",
-    description: [
-      "Reto Junior Astronaut Mission Trainer, desarrollado en el Arizona Science Center con el equipo 2ISI.",
-      "Signal Lost: juego educativo en Unity donde niños reparan robots en la Luna y Marte usando datos reales de la NASA.",
-      "Me encargué de los sistemas centrales, la Misión A, el build WebGL, los diálogos y el control de versiones.",
-    ],
-    links: [
-      { label: "Certificado", href: `${CERT}/nasa-space-apps-2026.pdf`, kind: "certificate" },
-      { label: "Jugar", href: "https://lalocarrito.github.io/signal-lost/", kind: "live" },
-    ],
+    proofs: [{ label: "Certificado", href: `${CERT}/nasa-space-apps-2026.pdf` }],
+    post: "/blogs/signal-lost-nasa-space-apps",
   },
 ];
 

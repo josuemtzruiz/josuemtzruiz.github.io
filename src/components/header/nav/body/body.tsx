@@ -4,7 +4,7 @@ import styles from "./style.module.scss";
 import { blur, translate } from "../../anim";
 import { Link as LinkType } from "@/types";
 import { cn } from "@/lib/utils";
-import { useParams } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import FunnyThemeToggle from "@/components/theme/funny-theme-toggle";
 
@@ -27,6 +27,7 @@ export default function Body({
   setIsActive,
 }: BodyProps) {
   const params = useParams();
+  const isHome = usePathname() === "/";
   const [currentHref, setCurrentHref] = useState("/");
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -47,7 +48,8 @@ export default function Body({
           exit="exit"
           key={char + i}
         >
-          {char}
+          {/* The letters are flex items, where a plain space collapses. */}
+          {char === " " ? "\u00A0" : char}
         </motion.span>
       );
     });
@@ -58,13 +60,15 @@ export default function Body({
     <div className={cn(styles.body, "flex flex-col items-end md:flex-row")}>
       <FunnyThemeToggle className="w-6 h-6 mr-6 flex md:hidden" />
       {links.map((link, index) => {
-        const { title, href, target } = link;
+        const { title, href } = link;
+        // From the home page, other pages open in a new tab so visitors keep it.
+        const leavesHome = isHome && href !== "/" && !href.startsWith("/#");
 
         return (
           <Link
             key={`l_${index}`}
             href={href}
-            target={target}
+            target={leavesHome ? "_blank" : undefined}
             className="cursor-can-hover rounded-lg"
           >
             <motion.p

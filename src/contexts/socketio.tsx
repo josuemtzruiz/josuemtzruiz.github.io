@@ -9,7 +9,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { io, Socket } from "socket.io-client";
+import type { io as connect, Socket } from "socket.io-client";
 import { useToast } from "@/components/ui/use-toast";
 import { createCursorStore, CursorStoreContext } from "@/contexts/cursor-positions";
 
@@ -144,6 +144,17 @@ const SocketContextProvider = ({ children }: { children: ReactNode }) => {
   // SETUP SOCKET.IO
   useEffect(() => {
     if (!process.env.NEXT_PUBLIC_WS_URL) return;
+    let cancelled = false;
+    let disconnect: (() => void) | undefined;
+    void import("socket.io-client").then(({ io }) => {
+      if (!cancelled) disconnect = openSocket(io);
+    });
+    return () => {
+      cancelled = true;
+      disconnect?.();
+    };
+
+    function openSocket(io: typeof connect) {
     const newSocket = io(process.env.NEXT_PUBLIC_WS_URL!, {
       auth: {
         sessionId: localStorage.getItem(SESSION_ID_KEY),
@@ -265,6 +276,7 @@ const SocketContextProvider = ({ children }: { children: ReactNode }) => {
       cursorStore.reset();
       socketRef.current = null;
     };
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

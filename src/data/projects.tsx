@@ -1,6 +1,11 @@
-import SlideShow from "@/components/slide-show";
+import dynamic from "next/dynamic";
 import { TypographyP } from "@/components/ui/typography";
 import { ReactNode } from "react";
+
+// Only needed once a project dialog opens.
+const SlideShow = dynamic(() => import("@/components/slide-show"), {
+  loading: () => <div className="aspect-[16/10] w-full rounded-xl bg-muted/40" />,
+});
 
 // Renders a brand SVG from /public as a monochrome glyph that inherits the
 // surrounding text color.
@@ -109,7 +114,7 @@ const Highlight = ({ children }: { children: ReactNode }) => (
 const projects: Project[] = [
   {
     id: "zahori",
-    category: "Hardware + IA · 2.º lugar AI-SED 2026",
+    category: "Hardware + IA · LoRaWAN",
     title: "Zahorí — VSense",
     src: `${BASE}/zahori/placa.webp`,
     screenshots: [],
@@ -125,9 +130,9 @@ const projects: Project[] = [
           Detector de fugas de agua para la red de Hermosillo.
         </TypographyP>
         <div className="flex flex-wrap justify-center gap-2 my-4">
-          <Highlight>🥈 2.º lugar AI-SED 2026</Highlight>
-          <Highlight>1.º de 31 en evaluación</Highlight>
-          <Highlight>PCB de 4 capas · 81 piezas</Highlight>
+          <Highlight>PCB de 4 capas</Highlight>
+          <Highlight>81 componentes</Highlight>
+          <Highlight>Lectura cada 15 minutos</Highlight>
         </div>
         <TypographyP className="font-mono">
           Nodo autónomo con batería que se instala en las cajas de válvulas:
@@ -154,9 +159,9 @@ const projects: Project[] = [
   },
   {
     id: "owlparking",
-    category: "Aplicación web · Top 82 Hackatón México",
+    category: "Aplicación web · Pagos CoDi",
     title: "OwlParking",
-    src: `${BASE}/owlparking/mockup.png`,
+    src: `${BASE}/owlparking/mockup.webp`,
     screenshots: [],
     skills: {
       frontend: [PROJECT_SKILLS.js, PROJECT_SKILLS.csharp],
@@ -175,8 +180,9 @@ const projects: Project[] = [
           Paga el parquímetro con CoDi: sin monedas, sin app y sin registro.
         </TypographyP>
         <div className="flex flex-wrap justify-center gap-2 my-4">
-          <Highlight>Top 82 de 633 equipos</Highlight>
-          <Highlight>Hackatón México 2026</Highlight>
+          <Highlight>Cobros reales</Highlight>
+          <Highlight>Tiempo en vivo</Highlight>
+          <Highlight>Conductor, inspector y organismo</Highlight>
         </div>
         <TypographyP className="font-mono">
           El conductor escanea el QR de la calcomanía del parquímetro, captura
@@ -192,7 +198,7 @@ const projects: Project[] = [
         </TypographyP>
         <SlideShow
           images={[
-            `${BASE}/owlparking/mockup.png`,
+            `${BASE}/owlparking/mockup.webp`,
             `${BASE}/owlparking/panel-organismo.webp`,
             `${BASE}/owlparking/inspector.webp`,
             `${BASE}/owlparking/panel-pagos.webp`,
@@ -203,9 +209,9 @@ const projects: Project[] = [
   },
   {
     id: "signal-lost",
-    category: "Videojuego · NASA Space Apps 2026",
+    category: "Videojuego educativo · Unity",
     title: "Signal Lost",
-    src: `${BASE}/signal-lost/landing.png`,
+    src: `${BASE}/signal-lost/landing.webp`,
     screenshots: [],
     skills: {
       frontend: [PROJECT_SKILLS.unity, PROJECT_SKILLS.csharp],
@@ -219,8 +225,8 @@ const projects: Project[] = [
           Juego educativo espacial para niños, hecho en un fin de semana.
         </TypographyP>
         <div className="flex flex-wrap justify-center gap-2 my-4">
-          <Highlight>NASA Space Apps Challenge 2026</Highlight>
-          <Highlight>Phoenix, Arizona</Highlight>
+          <Highlight>Datos reales de la NASA</Highlight>
+          <Highlight>Se juega en el navegador</Highlight>
         </div>
         <TypographyP className="font-mono">
           Reto Junior Astronaut Mission Trainer. Los robots en la Luna y Marte
@@ -230,8 +236,7 @@ const projects: Project[] = [
           del rover Curiosity.
         </TypographyP>
         <TypographyP className="font-mono">
-          Con el equipo 2ISI lo desarrollamos en el Arizona Science Center. Me
-          encargué de los sistemas centrales, la Misión A, el build WebGL, los
+          Lo desarrollamos entre seis personas. Me encargué de los sistemas centrales, la Misión A, el build WebGL, los
           diálogos y el control de versiones en Unity.
         </TypographyP>
         <SlideShow
@@ -253,7 +258,7 @@ const projects: Project[] = [
     id: "lasirenahmo",
     category: "Aplicación web",
     title: "La Sirena — Beauty Studio",
-    src: `${BASE}/lasirenahmo/landing.png`,
+    src: `${BASE}/lasirenahmo/landing.webp`,
     screenshots: [],
     skills: {
       frontend: [
@@ -281,10 +286,10 @@ const projects: Project[] = [
         </TypographyP>
         <SlideShow
           images={[
-            `${BASE}/lasirenahmo/public-equipo.png`,
-            `${BASE}/lasirenahmo/landing.png`,
-            `${BASE}/lasirenahmo/admin-overview.png`,
-            `${BASE}/lasirenahmo/reserva-confirmada.png`,
+            `${BASE}/lasirenahmo/public-equipo.webp`,
+            `${BASE}/lasirenahmo/landing.webp`,
+            `${BASE}/lasirenahmo/admin-overview.webp`,
+            `${BASE}/lasirenahmo/reserva-confirmada.webp`,
           ]}
         />
       </div>

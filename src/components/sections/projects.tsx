@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import {
   ResponsiveDialog,
   ResponsiveDialogContent,
+  ResponsiveDialogTitle,
   ResponsiveDialogTrigger,
 } from "../ui/responsive-dialog";
 import { FloatingDock } from "../ui/floating-dock";
@@ -34,19 +35,17 @@ const CardPreview = ({ project }: { project: Project }) => {
 
   return (
     <div
-      className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
+      className="group relative isolate w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
       style={{ aspectRatio: "3/2" }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocus={() => setIsHovered(true)}
       onBlur={() => setIsHovered(false)}
     >
-      {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
-          the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
+      {/* `src` can be any aspect ratio (tall pages pan, normal ones fit). */}
       <ScrollingPreview
         src={project.src}
         alt={project.title}
-        bg={`/assets/backgrounds/${project.id}.jpg`}
         isHovered={isHovered}
       />
       <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
@@ -67,7 +66,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
   if (project.linkToBlog) {
     return (
       <div className="flex items-center justify-center">
-        <Link href={project.blog} className="flex justify-center w-full">
+        <Link href={project.blog} target="_blank" className="flex justify-center w-full">
           <CardPreview project={project} />
         </Link>
       </div>
@@ -81,14 +80,14 @@ const ProjectCard = ({ project }: { project: Project }) => {
           <CardPreview project={project} />
         </ResponsiveDialogTrigger>
 
-        <ResponsiveDialogContent className="md:max-w-4xl md:h-[85vh] md:!flex md:flex-col md:overflow-hidden md:p-0 md:gap-0">
+        <ResponsiveDialogContent aria-describedby={undefined} className="md:max-w-4xl md:h-[85vh] md:!flex md:flex-col md:overflow-hidden md:p-0 md:gap-0">
           {/* Sticky header */}
           <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-2 py-4 md:px-8 md:py-5">
             <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
               <div className="flex min-w-0 max-w-full flex-col items-start gap-2 md:flex-row md:items-center md:gap-4">
-                <h4 className="font-display text-xl md:text-2xl font-bold text-foreground tracking-tight md:truncate">
+                <ResponsiveDialogTitle className="font-display text-xl md:text-2xl font-bold text-foreground leading-normal tracking-tight md:truncate">
                   {project.title}
-                </h4>
+                </ResponsiveDialogTitle>
                 <span className="md:shrink-0 text-[11px] uppercase tracking-wider md:tracking-widest text-muted-foreground border border-border rounded-full px-3 py-0.5">
                   {project.category}
                 </span>
@@ -109,6 +108,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 {project.blog && (
                   <Link
                     href={project.blog}
+                    target="_blank"
                     aria-label="Leer el caso de estudio"
                     className="flex items-center gap-2 border border-border text-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-secondary transition-colors"
                   >

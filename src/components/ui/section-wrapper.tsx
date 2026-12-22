@@ -7,9 +7,11 @@ import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 interface SectionWrapperProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
+  /** For the first section: visible from the first paint, only fades on leave. */
+  noEntrance?: boolean;
 }
 
-const SectionWrapper = ({ id, className, children, ...props }: SectionWrapperProps) => {
+const SectionWrapper = ({ id, className, children, noEntrance = false, ...props }: SectionWrapperProps) => {
   const { reducedMotion } = usePerfProfile();
   const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -17,8 +19,8 @@ const SectionWrapper = ({ id, className, children, ...props }: SectionWrapperPro
     offset: ["start end", "end start"],
   });
 
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.8, 1, 1, 0.8]);
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [noEntrance ? 1 : 0, 1, 1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [noEntrance ? 1 : 0.8, 1, 1, 0.8]);
 
   return (
     <section

@@ -1,15 +1,13 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
-import { Button } from "../ui/button";
-import { BookOpen, File, Github, Linkedin } from "lucide-react";
+import { buttonVariants } from "../ui/button";
+import { BookOpen, File } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { usePreloader } from "../preloader";
-import { BlurIn, BoxReveal } from "../reveal-animations";
 import ScrollDownIcon from "../scroll-down-icon";
 import { SiGithub, SiLinkedin } from "react-icons/si";
 import { config } from "@/data/config";
@@ -17,10 +15,8 @@ import { config } from "@/data/config";
 import SectionWrapper from "../ui/section-wrapper";
 
 const HeroSection = () => {
-  const { isLoading } = usePreloader();
-
   return (
-    <SectionWrapper id="hero" className={cn("relative w-full h-screen")}>
+    <SectionWrapper id="hero" noEntrance className={cn("relative w-full h-screen")}>
       <div className="grid md:grid-cols-2">
         <div
           className={cn(
@@ -30,14 +26,11 @@ const HeroSection = () => {
             "px-5 pt-28 sm:pb-16 md:p-20 lg:p-24 xl:p-28"
           )}
         >
-          {/* Rendered (hidden) while loading too, so the name and links are in the
-              HTML search engines read. The new key replays the entrance. */}
-            <div
-              key={isLoading ? "loading" : "ready"}
-              className={cn("flex flex-col", isLoading && "invisible")}
-            >
+          {/* The entrance is plain CSS (hero-in), so the name shows with the
+              first paint instead of waiting for the JavaScript. */}
+            <div className="flex flex-col">
               <div>
-                <BlurIn delay={0.7}>
+                <div className="hero-in">
                   <p
                     className={cn(
                       "md:self-start mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
@@ -47,9 +40,9 @@ const HeroSection = () => {
                     Hola, soy
                     <br className="md:hidden" />
                   </p>
-                </BlurIn>
+                </div>
 
-                <BlurIn delay={1}>
+                <div className="hero-in">
                   <Tooltip delayDuration={300}>
                     <TooltipTrigger asChild>
                       <h1
@@ -71,9 +64,9 @@ const HeroSection = () => {
                       hay algo esperándote en las devtools
                     </TooltipContent>
                   </Tooltip>
-                </BlurIn>
+                </div>
                 {/* <div className="md:block hidden bg-gradient-to-r from-zinc-300/0 via-zinc-300/50 to-zinc-300/0 w-screen h-px animate-fade-right animate-glow" /> */}
-                <BlurIn delay={1.2}>
+                <div className="hero-in">
                   <p
                     className={cn(
                       "md:self-start md:mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
@@ -82,47 +75,39 @@ const HeroSection = () => {
                   >
                     Desarrollador Full Stack · Cofundador de VSense
                   </p>
-                </BlurIn>
+                </div>
               </div>
               <div className="mt-8 flex flex-col gap-3 w-fit">
-                <Link
+                <a
                   href="/assets/cv/Josue-Martinez-CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1"
+                  className={cn(buttonVariants(), "cursor-can-hover gap-2 w-full")}
                 >
-                  <BoxReveal delay={2} width="100%" >
-                    <Button className="flex items-center gap-2 w-full">
-                      <File size={24} />
-                      <p>Currículum</p>
-                    </Button>
-                  </BoxReveal>
-                </Link>
+                  <File size={24} aria-hidden className="pointer-events-none" />
+                  Currículum
+                </a>
                 <div className="md:self-start flex gap-3">
-                  <Link href="/blogs">
-                    <Button variant={"outline"} className="flex items-center gap-2">
-                      <BookOpen size={18} />
-                      Blog
-                    </Button>
+                  <Link href="/blogs" target="_blank" className={cn(buttonVariants({ variant: "outline" }), "cursor-can-hover gap-2")}>
+                    <BookOpen size={18} aria-hidden className="pointer-events-none" />
+                    Blog
                   </Link>
                   <div className="flex items-center h-full gap-2">
                     <Link
                       href={config.social.github}
                       target="_blank"
-                      className="cursor-can-hover"
+                      aria-label="GitHub de Josué Martínez"
+                      className={cn(buttonVariants({ variant: "outline" }), "cursor-can-hover")}
                     >
-                      <Button variant={"outline"} aria-label="GitHub de Josué Martínez">
-                        <SiGithub size={24} />
-                      </Button>
+                      <SiGithub size={24} role="presentation" aria-hidden className="pointer-events-none" />
                     </Link>
                     <Link
                       href={config.social.linkedin}
                       target="_blank"
-                      className="cursor-can-hover"
+                      aria-label="LinkedIn de Josué Martínez"
+                      className={cn(buttonVariants({ variant: "outline" }), "cursor-can-hover")}
                     >
-                      <Button variant={"outline"} aria-label="LinkedIn de Josué Martínez">
-                        <SiLinkedin size={24} />
-                      </Button>
+                      <SiLinkedin size={24} role="presentation" aria-hidden className="pointer-events-none" />
                     </Link>
                   </div>
                 </div>

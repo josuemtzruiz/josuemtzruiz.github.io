@@ -16,12 +16,14 @@ const EXPERIENCE = [
     ],
   },
   {
-    title: "Desarrollador Full Stack — Sescolar",
+    title: "Desarrollador Full Stack — SEscolar",
     date: "2022 – Actualidad",
     items: [
-      "Desarrollo full stack de un sistema de control escolar.",
-      "Modelado de bases de datos, implementación, despliegue y pruebas.",
-      "Principales tecnologías: C# y MySQL.",
+      "Desarrollo módulos completos de un sistema de control escolar para universidades, desde la base de datos y el código hasta el despliegue y las pruebas.",
+      "A cargo de la mayor parte del desarrollo de horarios automáticos, EnglishMAX (plataforma de inglés), bolsa de trabajo, educación continua y simuladores.",
+      "Uso IA como apoyo para programar; la lógica, el diseño y las pruebas están a mi cargo.",
+      "Conocimiento de la operación y el modelo de datos de las universidades tecnológicas: cuatrimestres, estadías, calificaciones y documentos oficiales.",
+      "Principales tecnologías: C# y MySQL, con consultas SQL complejas.",
     ],
   },
 ];
@@ -39,7 +41,8 @@ const COMPETITIONS = [
     date: "Nov – Dic 2026",
     post: "/blogs/owlparking-hackaton-mexico",
     project: "OwlParking",
-    text: "pago de parquímetros con CoDi, sin app ni registro. ASP.NET Core, SignalR, PostgreSQL y Docker, con cobros reales y webhooks firmados.",
+    url: "https://pey.build/evento/hackaton-mexico-2026/proyecto/01M9S3W620H6K1EV4M86KBHXA5",
+    text: "pago de parquímetros con CoDi, sin app ni registro. ASP.NET Core, SignalR, PostgreSQL y Docker, con cobros reales, webhooks firmados y pruebas con xUnit.",
   },
   {
     title: "NASA Space Apps Challenge 2026 — Phoenix, Arizona",
@@ -55,6 +58,7 @@ const SKILLS = [
   ["Web / Frontend", "React, Next.js, Astro, HTML, CSS, Tailwind CSS, Framer Motion."],
   ["Backend y bases de datos", "ASP.NET Core, SignalR, MySQL, PostgreSQL, Supabase, Firebase, Flask."],
   ["Herramientas", "Git/GitHub, Docker, Vercel, Linux, Unity, Proteus, Figma."],
+  ["Idiomas", "español nativo; inglés con comprensión avanzada (EF SET 72/100, abril de 2026) y conversación intermedia-alta."],
   [
     "Habilidades blandas",
     "trabajo en equipo, comunicación, resolución de problemas, adaptabilidad, aprendizaje continuo y gestión del tiempo.",
@@ -138,6 +142,12 @@ export default function ResumeView() {
           <Entry key={c.title} title={c.title} date={c.date}>
             <p className="mt-2">
               <Link href={c.post} className={LINK}>{c.project}</Link>: {c.text}
+              {c.url && (
+                <>
+                  {" "}
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className={LINK}>Ver en el concurso</a>.
+                </>
+              )}
             </p>
           </Entry>
         ))}
@@ -145,13 +155,16 @@ export default function ResumeView() {
 
       <Section title="Educación">
         <Entry title="Ingeniería en Sistemas de Información" date="2024 – Actualidad">
-          <p className="mt-1">Universidad de Sonora (UNISON) · En curso</p>
+          <p className="mt-1">Universidad de Sonora (UNISON) · Egreso estimado: 2028</p>
         </Entry>
       </Section>
 
       <Section title="Certificaciones">
         <ul className="list-disc space-y-1 pl-5">
-          <li>Capacitación AI-SED 2026: diseño de PCB e IA — 50 h</li>
+          <li>
+            Capacitación AI-SED 2026: diseño de PCB e IA — 50 h ·{" "}
+            <a href="/assets/certificados/ai-sed-2026-capacitacion.pdf" target="_blank" rel="noopener noreferrer" className={LINK}>Ver certificado</a>
+          </li>
           <li>
             Intermediate SQL — DataCamp · 4 h ·{" "}
             <a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/1d40082c675923f87e44f798b7666233334bbb51" target="_blank" rel="noopener noreferrer" className={LINK}>Verificar</a>

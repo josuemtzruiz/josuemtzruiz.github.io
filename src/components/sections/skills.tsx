@@ -63,7 +63,7 @@ const SkillsSection = () => {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={skill.icon}
-              alt={skill.label}
+              alt=""
               width={44}
               height={44}
               loading="lazy"

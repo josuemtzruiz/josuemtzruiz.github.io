@@ -1,5 +1,6 @@
 .header {
-  z-index: 9;
+  // Above the page (its cards go up to 10), below dialogs and drawers (50).
+  z-index: 40;
   // background-color: hsl(var(--background) / .8);
   position: fixed;
   width: 100%;

@@ -254,3 +254,13 @@ html[data-motion="off"] *::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* Hero entrance. No opacity: the text has to be readable from the first paint. */
+@keyframes hero-in {
+  from { filter: blur(8px); transform: translateY(8px); }
+  to { filter: none; transform: none; }
+}
+
+.hero-in {
+  animation: hero-in 0.6s ease-out;
+}

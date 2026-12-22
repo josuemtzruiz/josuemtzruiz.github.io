@@ -35,7 +35,7 @@ const Index: React.FC<IndexProps> = ({ setIsActive }) => {
       onClick={() => setIsActive(false)}
       className={cn(styles.nav, "relative")}
     >
-      <div className={cn(styles.wrapper, 'flex justify-end sm:justify-start')}>
+      <div className={cn(styles.wrapper, 'flex justify-end md:justify-start')}>
         <div className={styles.container}>
           <Body
             links={links}
@@ -49,7 +49,7 @@ const Index: React.FC<IndexProps> = ({ setIsActive }) => {
           isActive={selectedLink.isActive}
         />
       </div>
-      {/* Subtle reduced-motion control, tucked into the bottom-right of the menu.
+      {/* Subtle reduced-motion control, below the links on small screens.
           Stop propagation so toggling motion doesn't also close the menu. */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -57,7 +57,7 @@ const Index: React.FC<IndexProps> = ({ setIsActive }) => {
         exit={{ opacity: 0 }}
         transition={{ delay: 0.5, duration: 0.4 }}
         onClick={(e) => e.stopPropagation()}
-        className="absolute bottom-0 right-0"
+        className="mt-4 flex justify-end md:absolute md:bottom-0 md:right-0 md:mt-0"
       >
         <MotionToggle />
       </motion.div>

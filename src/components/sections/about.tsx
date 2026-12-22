@@ -50,9 +50,9 @@ const AboutSection = () => {
               rel="noopener noreferrer"
               className="text-foreground underline underline-offset-2"
             >
-              Sescolar
+              SEscolar
             </a>
-            , un sistema de control escolar, donde abarco desde el código y el
+            , un sistema de control escolar para universidades, donde abarco desde el código y el
             modelado de datos hasta el despliegue y las pruebas. Actualmente
             estudio Ingeniería en Sistemas de Información en la Universidad de
             Sonora.

@@ -592,9 +592,37 @@ function SceneSession({ maxDpr }: { maxDpr: number }) {
   );
 }
 
+/** True once the page has loaded and the browser is idle: the 3D runtime is
+ *  2.5 MB, so it must not compete with the text and images. */
+function usePageReady() {
+  const [pageReady, setPageReady] = useState(false);
+
+  useEffect(() => {
+    let cancel = () => {};
+    const whenIdle = () => {
+      if ("requestIdleCallback" in window) {
+        const id = requestIdleCallback(() => setPageReady(true), { timeout: 1000 });
+        cancel = () => cancelIdleCallback(id);
+      } else {
+        const id = setTimeout(() => setPageReady(true), 200);
+        cancel = () => clearTimeout(id);
+      }
+    };
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+    return () => {
+      window.removeEventListener("load", whenIdle);
+      cancel();
+    };
+  }, []);
+
+  return pageReady;
+}
+
 const AnimatedBackground = () => {
   const { disable3D, maxDpr, ready } = usePerfProfile();
-  if (!ready || disable3D) return null;
+  const pageReady = usePageReady();
+  if (!ready || disable3D || !pageReady) return null;
   return <SceneSession maxDpr={maxDpr} />;
 };
 
