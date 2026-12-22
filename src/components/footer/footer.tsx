@@ -1,13 +1,15 @@
-import React, { Suspense } from "react";
+import React from "react";
 import Link from "next/link";
 import { footer } from "./config";
 import { Button } from "../ui/button";
 import SocialMediaButtons from "../social/social-media-icons";
 import { config } from "@/data/config";
 
-async function CopyrightYear() {
-  const year = new Date().getFullYear();
-  return <>{year}</>;
+// Footer renders inside a client component (SiteFrame), so this must stay a
+// plain synchronous component: an async client component suspends on a new
+// promise every render and can leave the page stuck behind the background.
+function CopyrightYear() {
+  return <span suppressHydrationWarning>{new Date().getFullYear()}</span>;
 }
 
 function Footer() {
@@ -15,9 +17,7 @@ function Footer() {
     <footer className="flex w-full shrink-0 flex-col items-center gap-2 border-t border-border px-4 py-6 sm:flex-row md:px-6 sm:justify-between">
       <p className="relative z-10 text-xs text-gray-500 dark:text-gray-400">
         ©{" "}
-        <Suspense fallback={null}>
-          <CopyrightYear />
-        </Suspense>{" "}
+        <CopyrightYear />{" "}
         {config.author}. Todos los derechos reservados. ·{" "}
         <a
           href="https://github.com/Naresh-Khatri/3d-portfolio"
